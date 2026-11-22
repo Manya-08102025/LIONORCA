@@ -45,9 +45,11 @@ export default function Hero({ onOpenConsult }) {
   });
   const [isPaused, setIsPaused] = useState(false);
 
-  // Touch swipe support
+  // Touch swipe support with vertical scroll awareness
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
+  const touchStartY = useRef(0);
+  const touchEndY = useRef(0);
 
   // Auto-advance with dynamic duration: Slide 1 stays for 10 seconds, others for 6.5 seconds
   useEffect(() => {
@@ -69,20 +71,33 @@ export default function Hero({ onOpenConsult }) {
   };
 
   const handleTouchStart = (e) => {
+    if (!e.targetTouches || e.targetTouches.length === 0) return;
     touchStartX.current = e.targetTouches[0].clientX;
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+    touchEndY.current = e.targetTouches[0].clientY;
   };
 
   const handleTouchMove = (e) => {
+    if (!e.targetTouches || e.targetTouches.length === 0) return;
     touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
   };
 
   const handleTouchEnd = () => {
-    if (touchStartX.current - touchEndX.current > 50) {
-      nextSlide();
+    const diffX = touchStartX.current - touchEndX.current;
+    const diffY = touchStartY.current - touchEndY.current;
+
+    // Only trigger slide change if swipe is predominantly horizontal
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+      if (diffX > 0) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
     }
-    if (touchStartX.current - touchEndX.current < -50) {
-      prevSlide();
-    }
+    // Always resume auto-advance after touch interaction
+    setIsPaused(false);
   };
 
   const handleCtaClick = (action) => {
@@ -100,7 +115,11 @@ export default function Hero({ onOpenConsult }) {
   return (
     <section
       className="relative w-full h-screen h-[100dvh] overflow-hidden select-none bg-[#0a0a0a]"
-      onMouseEnter={() => setIsPaused(true)}
+      onMouseEnter={() => {
+        if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+          setIsPaused(true);
+        }
+      }}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -131,7 +150,7 @@ export default function Hero({ onOpenConsult }) {
         onClick={prevSlide}
         type="button"
         aria-label="Previous Slide"
-        className="absolute left-1.5 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer active:scale-90 shadow-md border border-white/20"
+        className="absolute left-1.5 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer active:scale-90 shadow-md border border-white/20"
       >
         <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 stroke-[2.2]" />
       </button>
@@ -140,7 +159,7 @@ export default function Hero({ onOpenConsult }) {
         onClick={nextSlide}
         type="button"
         aria-label="Next Slide"
-        className="absolute right-1.5 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer active:scale-90 shadow-md border border-white/20"
+        className="absolute right-1.5 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer active:scale-90 shadow-md border border-white/20"
       >
         <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 stroke-[2.2]" />
       </button>
@@ -148,21 +167,21 @@ export default function Hero({ onOpenConsult }) {
       {/* Content Container (Centered Grand Desktop & Mobile Framing) */}
       <div className="relative z-20 w-full h-full max-w-[460px] sm:max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto flex flex-col justify-between pt-16 sm:pt-20">
 
-        {/* Main Typography - In Center of Screen */}
-        <div className="absolute top-[44%] -translate-y-1/2 left-0 w-full px-6 sm:px-12 md:px-0 z-20 flex flex-col items-center">
+        {/* Main Typography - In Center of Screen with Safe Horizontal Mobile Margin/Padding */}
+        <div className="absolute top-[42%] sm:top-[44%] -translate-y-1/2 left-0 w-full px-12 sm:px-14 md:px-0 z-20 flex flex-col items-center">
           {SLIDES.map((slide, index) => {
             if (index !== currentSlide) return null;
             return (
               <div
                 key={slide.id}
-                className="animate-in fade-in slide-in-from-bottom-2 duration-400 flex flex-col items-start text-left w-full max-w-[340px] sm:max-w-[420px] md:max-w-[440px] mx-auto"
+                className="animate-in fade-in slide-in-from-bottom-2 duration-400 flex flex-col items-start text-left w-full max-w-[285px] xs:max-w-[330px] sm:max-w-[420px] md:max-w-[440px] mx-auto"
               >
                 {/* Headline: Exact Reference Playfair Display Serif */}
                 <motion.h1
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-serif text-[36px] sm:text-[46px] md:text-[52px] lg:text-[56px] font-bold text-white text-left leading-[1.12] sm:leading-[1.14] tracking-tight mb-4 sm:mb-5 [text-shadow:0_4px_16px_rgba(0,0,0,0.5),0_1px_4px_rgba(0,0,0,0.6)]"
+                  className="font-serif text-[30px] xs:text-[34px] sm:text-[46px] md:text-[52px] lg:text-[56px] font-bold text-white text-left leading-[1.12] sm:leading-[1.14] tracking-tight mb-3.5 sm:mb-5 [text-shadow:0_4px_16px_rgba(0,0,0,0.5),0_1px_4px_rgba(0,0,0,0.6)]"
                 >
                   {index === 0 ? (
                     <>
@@ -200,7 +219,7 @@ export default function Hero({ onOpenConsult }) {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-sans text-[13.5px] sm:text-[14.5px] md:text-[15px] text-white font-medium sm:font-semibold leading-[1.65] w-full text-left [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
+                  className="font-sans text-[12.5px] xs:text-[13.5px] sm:text-[14.5px] md:text-[15px] text-white font-medium sm:font-semibold leading-[1.55] sm:leading-[1.65] w-full text-left [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
                 >
                   {index === 0 ? (
                     <>

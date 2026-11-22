@@ -1,10 +1,10 @@
 import ScrollReveal from './ScrollReveal'
-import { Sparkles, MapPin, ShieldCheck, Compass } from 'lucide-react'
+import { MapPin, ShieldCheck, Compass } from 'lucide-react'
 
 export default function TrustStrip() {
   const items = [
-    { icon: Compass, text: 'Handpicked Architects and Interior Designers' },
-    { icon: ShieldCheck, text: 'One Accountable end - to - end contract' },
+    { icon: Compass, text: 'Handpicked designers' },
+    { icon: ShieldCheck, text: 'Single accountable End - To - End contract' },
     { icon: MapPin, text: 'Indore, Bhopal, Ujjain & Central India' },
   ]
 
@@ -37,14 +37,8 @@ export default function TrustStrip() {
 
         {/* Mobile compact stack */}
         <div className="sm:hidden flex flex-col items-center gap-1.5 text-xs font-sans font-medium tracking-wide">
-          <div className="flex items-center gap-2 text-champagne">
-            <Sparkles size={13} />
-            <span className="text-[11px] uppercase tracking-[0.2em] font-semibold">
-              The Lionorca Standard
-            </span>
-          </div>
-          <p className="text-center text-[12px] leading-relaxed text-charcoal-muted">
-            Handpicked Architects and Interior Designers • One Accountable end - to - end contract • Central India
+          <p className="text-center text-[12px] leading-relaxed text-charcoal/90">
+            Handpicked designers • Single accountable End - To - End contract • Indore, Bhopal, Ujjain & Central India
           </p>
         </div>
       </ScrollReveal>

@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import WorkWithUs from './pages/WorkWithUs'
 import Architects from './pages/Architects'
 import Projects from './pages/Projects'
+import Contact from './pages/Contact'
 import Footer from './components/Footer'
 import LeadModal from './components/LeadModal'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
@@ -31,6 +32,9 @@ export default function App() {
       }
       if (pathname.includes('/projects') || search.includes('page=projects') || search.includes('projects') || pathname.includes('/signature-projects')) {
         return '/projects'
+      }
+      if (pathname.includes('/contact') || search.includes('page=contact') || search.includes('contact')) {
+        return '/contact'
       }
       return pathname
     }
@@ -117,6 +121,8 @@ export default function App() {
         setCurrentPath('/architects')
       } else if (pathname.includes('/projects') || search.includes('page=projects') || search.includes('projects') || pathname.includes('/signature-projects')) {
         setCurrentPath('/projects')
+      } else if (pathname.includes('/contact') || search.includes('page=contact') || search.includes('contact')) {
+        setCurrentPath('/contact')
       } else {
         setCurrentPath(pathname)
       }
@@ -150,8 +156,13 @@ export default function App() {
         window.history.pushState({}, '', '/projects')
         setCurrentPath('/projects')
         window.scrollTo({ top: 0, behavior: 'instant' })
+      } else if (href === '/contact') {
+        e.preventDefault()
+        window.history.pushState({}, '', '/contact')
+        setCurrentPath('/contact')
+        window.scrollTo({ top: 0, behavior: 'instant' })
       } else if (href === '/' || href === '#' || href === '/index.html' || href === 'index.html') {
-        if (currentPath === '/work-with-us' || currentPath === '/admin' || currentPath === '/architects' || currentPath === '/projects') {
+        if (currentPath === '/work-with-us' || currentPath === '/admin' || currentPath === '/architects' || currentPath === '/projects' || currentPath === '/contact') {
           e.preventDefault()
           window.history.pushState({}, '', '/')
           setCurrentPath('/')
@@ -331,8 +342,12 @@ export default function App() {
           ) : currentPath === '/projects' || currentPath === '/signature-projects' ? (
             <Projects
               onOpenConsult={handleOpenConsult}
-              onBack={() => handleNavigate('/', '#houses')}
+              onBack={() => handleNavigate('/', '')}
               projects={cmsData.projects && cmsData.projects.length > 0 ? cmsData.projects : null}
+            />
+          ) : currentPath === '/contact' ? (
+            <Contact
+              onOpenConsult={handleOpenConsult}
             />
           ) : (
             <Home

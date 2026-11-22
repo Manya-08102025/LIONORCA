@@ -6,8 +6,6 @@ import ValueProposition from '../components/ValueProposition'
 import ArchitectShowcase from '../components/ArchitectShowcase'
 import ProcessTimeline from '../components/ProcessTimeline'
 import ServicesSection from '../components/ServicesSection'
-import PortfolioGallery from '../components/PortfolioGallery'
-import MediaSection from '../components/MediaSection'
 import DiscoverySessionSection from '../components/DiscoverySessionSection'
 
 /**
@@ -72,22 +70,7 @@ export default function Home({
         <ServicesSection onOpenConsult={onOpenConsult} />
       </div>
 
-      {/* 06: Signature Projects / Typologies */}
-      <div className="w-full">
-        <PortfolioGallery
-          onSelectProject={(item) => onOpenConsult?.({ name: item.title })}
-          projects={resolvedProjects}
-          data={sanityData}
-          onViewAll={onViewAllProjects}
-        />
-      </div>
-
-      {/* 07: Media & Insights */}
-      <div className="w-full">
-        <MediaSection onOpenConsult={onOpenConsult} />
-      </div>
-
-      {/* 08: Discovery Session */}
+      {/* 06: Discovery Session */}
       <div className="w-full">
         <DiscoverySessionSection />
       </div>

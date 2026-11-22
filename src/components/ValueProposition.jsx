@@ -4,35 +4,47 @@ import ScrollReveal from './ScrollReveal'
 export default function ValueProposition() {
   const regularItems = [
     {
+      title: 'Dealing with Too Many People',
+      desc: 'You have to manage the architect, different contractors, and daily labor yourself. It turns into a constant headache.',
+    },
+    {
+      title: 'No One Takes Responsibility',
+      desc: 'When something goes wrong, the architect blames the builder and the builder blames the drawings. Nobody owns the mistake.',
+    },
+    {
       title: 'Limited Site Visits and Unlimited Mistakes',
       desc: 'The site needs multiple quality checks, but visits are limited under the contract, resulting in multiple flaws.',
     },
     {
-      title: 'Multiple Authorities - Pending Decisions',
+      title: 'Multiple Authorities – Pending Decisions',
       desc: 'Without clear ground rules defining authority, decision-making breaks down and causes significant delays.',
     },
     {
-      title: 'Civil & Interior Coordination - The Haunting Tales',
+      title: 'Civil & Interior Coordination – The Haunting Tales',
       desc: 'Interior team enters when most of the ground changes are already missed by the civil team & you end up either compromising or paying the damages.',
     },
   ]
 
   const lionorcaItems = [
     {
-      title: 'Multiple Visits & Complete Control',
-      desc: 'Every step is preplanned and executed. Regular inspections are performed by Lionorca’s in-house team.',
-    },
-    {
-      title: 'Predefined Authorities',
-      desc: 'Clearly establishes decision-makers and timelines before design work starts.',
+      title: 'Everything at One Place',
+      desc: 'You talk to just one team. Lionorca handles the architects, contractors, materials, and daily site work for you.',
     },
     {
       title: 'We manage responsibilities from every end.',
       desc: 'Whether it is design or payment, every step is approved before being executed.',
     },
     {
+      title: 'Multiple Visits & Complete Control',
+      desc: "Every step is preplanned and executed. Regular inspections are performed by Lionorca's in-house team.",
+    },
+    {
+      title: 'Predefined Authorities',
+      desc: 'Clearly establishes decision-makers and timelines before design work starts.',
+    },
+    {
       title: 'Single Point Coordination for Both Civil & Interior',
-      desc: 'Whether it’s a civil or interior work, everything will flow through Lionorca’s execution funnel. We decide who will enter & when.',
+      desc: "Whether it's a civil or interior work, everything will flow through Lionorca's execution funnel. We decide who will enter & when.",
     },
   ]
 
@@ -72,10 +84,11 @@ export default function ValueProposition() {
         </ScrollReveal>
 
         {/* Clean Side-by-Side Comparison with Staggered Scroll Entry */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-          {/* THE PROBLEM (Normal Contractors) */}
-          <ScrollReveal delay={0} duration={0.8} y={30} className="h-full">
-            <div className="h-full p-7 sm:p-8 rounded-[24px] bg-white border border-[#E5E7EB] shadow-[0_4px_24px_rgba(0,0,0,0.03)] text-left luxury-card-hover flex flex-col justify-between">
+        <ScrollReveal duration={0.8} y={30}>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 lg:gap-x-8 md:gap-y-5 items-stretch md:grid-rows-[auto_repeat(5,auto)]">
+            {/* THE PROBLEM (Normal Contractors) */}
+            <div className="p-7 sm:p-8 rounded-[24px] bg-white border border-[#E5E7EB] shadow-[0_4px_24px_rgba(0,0,0,0.03)] text-left luxury-card-hover flex flex-col gap-y-4.5 sm:gap-y-5 md:grid md:grid-rows-subgrid md:row-span-6 md:gap-y-5">
+              {/* Header + Divider (Row 1) */}
               <div>
                 <div className="flex items-center gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#F3F4F6] text-[#4B5563] flex items-center justify-center shrink-0">
@@ -91,32 +104,30 @@ export default function ValueProposition() {
                   </div>
                 </div>
 
-                <div className="w-full h-[1px] bg-[#F3F4F6] my-4.5" />
-
-                <div className="space-y-4.5 sm:space-y-5">
-                  {regularItems.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-3.5">
-                      <span className="w-[22px] h-[22px] rounded-full flex items-center justify-center shrink-0 text-xs font-bold mt-0.5 bg-[#E5E7EB] text-[#4B5563]">
-                        –
-                      </span>
-                      <div>
-                        <h4 className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] sm:text-[16px] font-bold mb-0.5 text-[#111827] leading-snug">
-                          {item.title}
-                        </h4>
-                        <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[12.5px] sm:text-[13px] leading-[1.55] text-[#4B5563] font-normal">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <div className="w-full h-[1px] bg-[#F3F4F6] mt-4.5" />
               </div>
-            </div>
-          </ScrollReveal>
 
-          {/* THE LIONORCA PROMISE (Lionorca's Model) */}
-          <ScrollReveal delay={120} duration={0.8} y={30} className="h-full">
-            <div className="h-full p-7 sm:p-8 rounded-[24px] bg-[#FCF9F2] border-[1.5px] border-[#DECA9E] shadow-[0_8px_30px_rgba(202,168,103,0.12)] text-left luxury-card-hover flex flex-col justify-between">
+              {/* 5 Points (Rows 2 to 6) */}
+              {regularItems.map((item, idx) => (
+                <div key={idx} className="flex items-start gap-3.5">
+                  <span className="w-[22px] h-[22px] rounded-full flex items-center justify-center shrink-0 text-xs font-bold mt-0.5 bg-[#E5E7EB] text-[#4B5563]">
+                    –
+                  </span>
+                  <div>
+                    <h4 className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] sm:text-[16px] font-bold mb-0.5 text-[#111827] leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[12.5px] sm:text-[13px] leading-[1.55] text-[#4B5563] font-normal">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* THE LIONORCA PROMISE (Lionorca's Model) */}
+            <div className="p-7 sm:p-8 rounded-[24px] bg-[#FCF9F2] border-[1.5px] border-[#DECA9E] shadow-[0_8px_30px_rgba(202,168,103,0.12)] text-left luxury-card-hover flex flex-col gap-y-4.5 sm:gap-y-5 md:grid md:grid-rows-subgrid md:row-span-6 md:gap-y-5">
+              {/* Header + Divider (Row 1) */}
               <div>
                 <div className="flex items-center gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#B88E3E] text-[#111827] flex items-center justify-center shrink-0 shadow-xs">
@@ -132,29 +143,28 @@ export default function ValueProposition() {
                   </div>
                 </div>
 
-                <div className="w-full h-[1px] bg-[#EBDDBF] my-4.5" />
-
-                <div className="space-y-4.5 sm:space-y-5">
-                  {lionorcaItems.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-3.5">
-                      <span className="w-[22px] h-[22px] rounded-full flex items-center justify-center shrink-0 text-xs font-bold mt-0.5 bg-[#EFE3C8] text-[#9A7228]">
-                        ✓
-                      </span>
-                      <div>
-                        <h4 className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] sm:text-[16px] font-bold mb-0.5 text-[#9A7228] leading-snug">
-                          {item.title}
-                        </h4>
-                        <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[12.5px] sm:text-[13px] leading-[1.55] text-[#374151] font-normal">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <div className="w-full h-[1px] bg-[#EBDDBF] mt-4.5" />
               </div>
+
+              {/* 5 Points (Rows 2 to 6) */}
+              {lionorcaItems.map((item, idx) => (
+                <div key={idx} className="flex items-start gap-3.5">
+                  <span className="w-[22px] h-[22px] rounded-full flex items-center justify-center shrink-0 text-xs font-bold mt-0.5 bg-[#EFE3C8] text-[#9A7228]">
+                    ✓
+                  </span>
+                  <div>
+                    <h4 className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] sm:text-[16px] font-bold mb-0.5 text-[#9A7228] leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[12.5px] sm:text-[13px] leading-[1.55] text-[#374151] font-normal">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   )

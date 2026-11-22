@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { X, CheckCircle2, MessageCircle, Shield, ArrowRight, AlertCircle } from 'lucide-react'
 import { db, isFirebaseConfigured, doc, setDoc } from '../services/firebase'
+import { trackLeadConversion } from '../utils/analytics.js'
 
 export const SERVICES_PROJECT_TYPES = [
   'Bespoke Villas',
@@ -36,6 +37,7 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     budget: '',
     propertyType: 'Bespoke Villas',
     projectNeeds: '',
@@ -116,7 +118,7 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
         date: new Date().toISOString().slice(0, 10),
         name: formData.name,
         phone: formData.phone,
-        email: '',
+        email: formData.email ? formData.email.trim() : '',
         projectType: formData.propertyType,
         investmentRange: budgetText,
         status: 'New',
@@ -149,6 +151,7 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
       `*New Consultation Request | Lionorca Architeriors*\n\n` +
       `*Client Name:* ${formData.name}\n` +
       `*Contact Phone:* ${formData.phone}\n` +
+      (formData.email?.trim() ? `*Email Address:* ${formData.email.trim()}\n` : '') +
       `*Expected Investment Range:* ${budgetText}\n` +
       `*Type of Project:* ${formData.propertyType}\n` +
       (preselectedArchitect?.style ? `*Preferred Architect:* ${preselectedArchitect.name}\n` : '') +
@@ -156,6 +159,9 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
       `---\n` +
       `_Hello! I would like to schedule a consultation for my upcoming project in Indore._`
     )
+
+    // GA4 Lead Conversion Event
+    trackLeadConversion('Client Consultation')
 
     setTimeout(() => {
       setStatus('success')
@@ -234,6 +240,19 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
                 placeholder="+91 98XXX XXXXX"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full px-5 py-3.5 rounded-2xl text-sm border focus:outline-none transition-colors bg-greige/70 border-ash text-charcoal placeholder-charcoal-light/60 focus:border-champagne"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider font-semibold mb-2 text-charcoal-muted">
+                Email Address
+              </label>
+              <input
+                type="email"
+                placeholder="e.g. vikram@example.com"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full px-5 py-3.5 rounded-2xl text-sm border focus:outline-none transition-colors bg-greige/70 border-ash text-charcoal placeholder-charcoal-light/60 focus:border-champagne"
               />
             </div>

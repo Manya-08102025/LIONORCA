@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ArrowRight,
 } from 'lucide-react'
+import { trackLeadConversion } from '../utils/analytics.js'
 
 export default function WorkWithUs() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -45,6 +46,9 @@ export default function WorkWithUs() {
     } catch {
       // ignore
     }
+
+    // GA4 Lead Conversion Event
+    trackLeadConversion('Architect Partner')
 
     setTimeout(() => {
       setIsSubmitting(false)

@@ -98,8 +98,10 @@ export default function Footer({ onOpenConsult }) {
             <p><a href="/#turnkey" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Why Lionorca</a></p>
             <p><a href="/#architects" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Architects</a></p>
             <p><a href="/#process" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">How It Works</a></p>
-            <p><a href="/#houses" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Portfolio</a></p>
-            <p><a href="/#media" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Media &amp; Insights</a></p>
+            <p><a href="/#services" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Services</a></p>
+            {/* Archived sections navigation links preserved: */}
+            {/* <p><a href="/#houses" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Portfolio</a></p> */}
+            {/* <p><a href="/#media" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Media &amp; Insights</a></p> */}
             <p><a href="/#contact" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Discovery Session</a></p>
             <p><a href="/work-with-us" className="hover:text-[#8E651E] transition-colors text-stone-600 font-medium">Work With Us</a></p>
           </ScrollReveal>

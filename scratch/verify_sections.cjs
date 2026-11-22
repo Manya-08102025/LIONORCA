@@ -26,4 +26,3 @@ const { chromium } = require('playwright');
   await browser.close();
   console.log('Screenshots saved successfully');
 })();
-

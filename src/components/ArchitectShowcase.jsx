@@ -205,6 +205,8 @@ export default function ArchitectShowcase({ onSelectArchitect, architects: propA
 
   const touchStartX = useRef(0)
   const touchEndX = useRef(0)
+  const touchStartY = useRef(0)
+  const touchEndY = useRef(0)
 
   // Dynamically calculate cards shown per view (1 on mobile, 2 on tablet, 3 on desktop)
   useEffect(() => {
@@ -249,27 +251,50 @@ export default function ArchitectShowcase({ onSelectArchitect, architects: propA
 
   const maxIndex = Math.max(0, architectList.length - cardsPerView)
 
+  // Responsive step calculation: exactly 1 card on mobile (<640px), 3 cards on desktop (>=1024px)
+  const step = cardsPerView
+
+  // Keep currentIndex bounded when viewport size / cardsPerView changes
+  useEffect(() => {
+    setCurrentIndex((prev) => Math.min(prev, Math.max(0, architectList.length - cardsPerView)))
+  }, [cardsPerView, architectList.length])
+
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : 0))
+    setCurrentIndex((prev) => {
+      if (prev >= maxIndex) return 0
+      return Math.min(prev + step, maxIndex)
+    })
   }
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : maxIndex))
+    setCurrentIndex((prev) => {
+      if (prev <= 0) return maxIndex
+      return Math.max(0, prev - step)
+    })
   }
 
-  // Touch swipe support
+  // Touch swipe support with vertical gesture awareness
   const handleTouchStart = (e) => {
+    if (!e.targetTouches || e.targetTouches.length === 0) return
     touchStartX.current = e.targetTouches[0].clientX
+    touchEndX.current = e.targetTouches[0].clientX
+    touchStartY.current = e.targetTouches[0].clientY
+    touchEndY.current = e.targetTouches[0].clientY
   }
   const handleTouchMove = (e) => {
+    if (!e.targetTouches || e.targetTouches.length === 0) return
     touchEndX.current = e.targetTouches[0].clientX
+    touchEndY.current = e.targetTouches[0].clientY
   }
   const handleTouchEnd = () => {
-    if (touchStartX.current - touchEndX.current > 50) {
-      handleNext()
-    }
-    if (touchStartX.current - touchEndX.current < -50) {
-      handlePrev()
+    const diffX = touchStartX.current - touchEndX.current
+    const diffY = touchStartY.current - touchEndY.current
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+      if (diffX > 0) {
+        handleNext()
+      } else {
+        handlePrev()
+      }
     }
   }
 

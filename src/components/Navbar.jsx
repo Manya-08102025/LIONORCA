@@ -130,9 +130,11 @@ export default function Navbar({ onOpenConsult, onNavigate, currentPath }) {
     { num: '03', href: '/#turnkey', label: 'Why Lionorca', desc: 'The single-contract turnkey advantage.' },
     { num: '04', href: '/#architects', label: 'Architects', desc: 'Curated network of architectural masters.' },
     { num: '05', href: '/#process', label: 'How It Works', desc: 'A transparent 5-step journey to keys.' },
-    { num: '06', href: '/#houses', label: 'Portfolio', desc: 'Signature villas & bespoke residences.' },
-    { num: '07', href: '/#media', label: 'Media & Insights', desc: 'Podcasts, walkthroughs & masterclasses.' },
-    { num: '08', href: '/#contact', label: 'Discovery Session', desc: 'Reserve your private site consultation.' },
+    { num: '06', href: '/#services', label: 'Services', desc: 'Villas, farmhouses, offices & multi-storey.' },
+    // Archived sections preserved for future restoration:
+    // { num: '06', href: '/#houses', label: 'Portfolio', desc: 'Signature villas & bespoke residences.' },
+    // { num: '07', href: '/#media', label: 'Media & Insights', desc: 'Podcasts, walkthroughs & masterclasses.' },
+    { num: '07', href: '/#contact', label: 'Discovery Session', desc: 'Reserve your private site consultation.' },
   ]
 
   return (

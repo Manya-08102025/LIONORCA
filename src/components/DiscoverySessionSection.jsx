@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { MessageCircle, CheckCircle2, ArrowRight, AlertCircle, Sparkles, Briefcase } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
+import { trackLeadConversion } from '../utils/analytics.js'
 
 export default function DiscoverySessionSection() {
   const [formData, setFormData] = useState({
@@ -49,6 +50,9 @@ export default function DiscoverySessionSection() {
       `*Approximate Area & Location:* ${formData.plotLocation || 'Indore & Central India'}\n\n` +
       `_Hello! I would like to schedule a formal Discovery Session with the Lionorca team._`
     )
+
+    // GA4 Lead Conversion Event
+    trackLeadConversion('Client Consultation')
 
     setTimeout(() => {
       setStatus('success')
@@ -151,7 +155,7 @@ export default function DiscoverySessionSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-xs sm:text-sm uppercase tracking-wider font-bold mb-2.5 font-sans text-stone-700">
-                      Type of Project
+                      Service / Type of Project
                     </label>
                     <select
                       value={formData.propertyType}

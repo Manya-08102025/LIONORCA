@@ -10,25 +10,25 @@ export const SERVICES_PROJECT_TYPES = [
   {
     id: 'premium-apartments',
     title: 'Premium Apartments',
-    image: '/images/services/premium-apartments.jpg',
+    image: '/images/services/premium-apartments.png',
     fallbackImage: '/images/bg-penthouse.jpg',
   },
   {
     id: 'visionary-offices',
     title: 'Visionary Office Spaces',
-    image: '/images/services/visionary-offices.jpg',
+    image: '/images/services/visionary-offices.jpg?v=2',
     fallbackImage: '/images/hero-slide-1.png',
   },
   {
     id: 'serene-farmhouses',
     title: 'Serene Farmhouses',
-    image: '/images/services/serene-farmhouses.jpg',
+    image: '/images/services/serene-farmhouses.jpg?v=2',
     fallbackImage: '/images/hero-bright-1.jpg',
   },
   {
     id: 'multistorey-buildings',
     title: 'Multi-storey Buildings',
-    image: '/images/services/multistorey-buildings.jpg',
+    image: '/images/services/multistorey-buildings.jpg?v=2',
     fallbackImage: '/images/hero-arch-2.jpg',
   },
 ]
@@ -43,9 +43,12 @@ export default function ServicesSection({ onOpenConsult }) {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-[#E8BC4C]/8 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
-        {/* ─── Centered Two-Line Headline Only ─── */}
+        {/* ─── Centered Two-Line Headline with Category Eyebrow ─── */}
         <ScrollReveal duration={0.7} y={20}>
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
+              Our Services &amp; Typologies
+            </p>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-[#111827] leading-[1.18]">
               <span>Every Kind of </span>
               <span className="text-[#8E651E] not-italic">Luxury.</span>

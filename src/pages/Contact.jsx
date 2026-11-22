@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { MapPin, Phone, Mail, MessageCircle, Shield, CheckCircle2, AlertCircle, ArrowRight, Clock } from 'lucide-react'
+import { trackLeadConversion } from '../utils/analytics.js'
 
 function InstagramIcon({ size = 16, className = '' }) {
   return (
@@ -39,6 +40,7 @@ export default function Contact({ onOpenConsult }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     budget: '',
     propertyType: 'Bespoke Villas',
     notes: '',
@@ -77,11 +79,15 @@ export default function Contact({ onOpenConsult }) {
       `*New Discovery Session Inquiry | Lionorca Architeriors*\n\n` +
       `*Name:* ${formData.name}\n` +
       `*Phone:* ${formData.phone}\n` +
+      (formData.email?.trim() ? `*Email:* ${formData.email.trim()}\n` : '') +
       `*Expected Investment Range:* ${budgetText}\n` +
       `*Type of Project:* ${formData.propertyType}\n` +
       `*Approximate Area & Location:* ${formData.notes || 'Full Turnkey Planning & Execution'}\n\n` +
       `_Hello! I would like to schedule a dedicated Discovery Session with the Lionorca team._`
     )
+
+    // GA4 Lead Conversion Event
+    trackLeadConversion('Client Consultation')
 
     setTimeout(() => {
       setStatus('success')
@@ -168,10 +174,23 @@ export default function Contact({ onOpenConsult }) {
                   />
                 </div>
 
+                <div>
+                  <label className="block text-xs uppercase tracking-wider font-semibold text-slate-700 mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="e.g. vikram@example.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl text-sm border border-slate-300 focus:outline-none focus:border-[#D1B67F] focus:ring-1 focus:ring-[#D1B67F] transition-colors"
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs uppercase tracking-wider font-semibold text-slate-700 mb-1.5">
-                      Type of Project
+                      Service / Type of Project
                     </label>
                     <select
                       value={formData.propertyType}
