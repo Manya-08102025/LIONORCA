@@ -11,28 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { ARCHITECTS, ArchitectCard } from '../components/ArchitectShowcase'
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 25 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-}
+import ScrollReveal from '../components/ScrollReveal'
 
 export default function Architects({ onOpenConsult, onBack, architects: propArchitects, data }) {
   const [activeProfile, setActiveProfile] = useState(null)
@@ -110,35 +89,38 @@ export default function Architects({ onOpenConsult, onBack, architects: propArch
         </div>
 
         {/* ─── Editorial Header ─── */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
-            Curated Architectural Network
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-stone-900 leading-[1.18] mb-4">
-            All Handpicked Architects
-          </h1>
-          <p className="font-sans text-sm sm:text-base text-stone-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            Indore, Mumbai, and Delhi architectural masters matched to your site and aesthetic with guaranteed turnkey delivery and singular accountability.
-          </p>
-        </div>
+        <ScrollReveal duration={0.7} y={24}>
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
+              CURATED DESIGN FIRMS NETWORK
+            </p>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-stone-900 leading-[1.18] mb-4">
+              All Handpicked Interior Architects
+            </h1>
+            <p className="font-sans text-sm sm:text-base text-stone-600 leading-relaxed font-normal max-w-2xl mx-auto">
+              From Indore to pan-India, design masters matched to your vision and aesthetic with guaranteed complete delivery and singular accountability.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* ─── All Architects Full Grid ─── */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-stretch"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-stretch">
           {architectList.map((architect, index) => (
-            <motion.div key={architect.id} variants={cardVariants} className="h-full">
+            <ScrollReveal
+              key={architect.id}
+              delay={(index % 3) * 90}
+              duration={0.7}
+              y={24}
+              className="h-full"
+            >
               <ArchitectCard
                 architect={architect}
                 index={index}
                 onSelect={setActiveProfile}
               />
-            </motion.div>
+            </ScrollReveal>
           ))}
-        </motion.div>
+        </div>
 
         {/* ─── Bottom Navigation & Consultation CTA ─── */}
         <div className="mt-16 sm:mt-24 pt-10 border-t border-stone-200/90 flex flex-col sm:flex-row items-center justify-between gap-6">

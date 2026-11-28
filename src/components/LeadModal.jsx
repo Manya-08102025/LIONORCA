@@ -2,15 +2,14 @@ import { useState, useEffect } from 'react'
 import { X, CheckCircle2, MessageCircle, Shield, ArrowRight, AlertCircle } from 'lucide-react'
 import { db, isFirebaseConfigured, doc, setDoc } from '../services/firebase'
 import { trackLeadConversion } from '../utils/analytics.js'
+import {
+  PROJECT_CATEGORIES,
+  getInvestmentRanges,
+  getInvestmentRangeLabel,
+  normalizeCategory,
+} from '../utils/investmentRanges'
 
-export const SERVICES_PROJECT_TYPES = [
-  'Bespoke Villas',
-  'Premium Apartments',
-  'Visionary Office Spaces',
-  'Serene Farmhouses',
-  'Multi-storey Buildings',
-  'Other / Custom Project',
-]
+export const SERVICES_PROJECT_TYPES = PROJECT_CATEGORIES
 
 function resolveProjectTypology(param) {
   if (!param) return 'Bespoke Villas'
@@ -18,19 +17,7 @@ function resolveProjectTypology(param) {
   const str = raw.trim()
   if (!str) return 'Bespoke Villas'
 
-  // 1. Exact match against SERVICES_PROJECT_TYPES first
-  const exact = SERVICES_PROJECT_TYPES.find((t) => t.toLowerCase() === str.toLowerCase())
-  if (exact) return exact
-
-  // 2. Keyword matching with specific terms first
-  const lower = str.toLowerCase()
-  if (lower.includes('farmhouse')) return 'Serene Farmhouses'
-  if (lower.includes('apartment') || lower.includes('penthouse') || lower.includes('condo')) return 'Premium Apartments'
-  if (lower.includes('office') || lower.includes('commercial') || lower.includes('work')) return 'Visionary Office Spaces'
-  if (lower.includes('building') || lower.includes('storey') || lower.includes('tower')) return 'Multi-storey Buildings'
-  if (lower.includes('villa') || lower.includes('bungalow') || lower.includes('house')) return 'Bespoke Villas'
-
-  return 'Bespoke Villas'
+  return normalizeCategory(str)
 }
 
 export default function LeadModal({ isOpen, onClose, preselectedArchitect = null }) {
@@ -79,9 +66,19 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
 
   if (!isOpen) return null
 
+  const handlePropertyTypeChange = (e) => {
+    const value = e.target.value
+    setFormData((prev) => ({
+      ...prev,
+      propertyType: value,
+      budget: '', // resets any stale selection from previous category
+    }))
+    if (status === 'declined') setStatus('idle')
+  }
+
   const handleBudgetChange = (e) => {
     const value = e.target.value
-    setFormData({ ...formData, budget: value })
+    setFormData((prev) => ({ ...prev, budget: value }))
     if (value === 'under-25l') {
       setStatus('declined')
     } else {
@@ -100,15 +97,7 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
     setStatus('submitting')
 
     const targetPhone = '919755667695'
-    const budgetLabels = {
-      'under-25l': 'Under ₹25 Lakhs',
-      '25l-50l': '₹25 Lakhs – ₹50 Lakhs',
-      '50l-1cr': '₹50 Lakhs – ₹1.0 Crore',
-      '1cr-2.5cr': '₹1.0 Crore – ₹2.5 Crore (Bespoke Villa)',
-      '2.5cr-plus': '₹2.5 Crore+ (Signature Estate)',
-    }
-
-    const budgetText = budgetLabels[formData.budget] || formData.budget
+    const budgetText = getInvestmentRangeLabel(formData.propertyType, formData.budget)
 
     // Persist to Admin CMS (LocalStorage & Firebase Firestore)
     try {
@@ -264,7 +253,7 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
                 </label>
                 <select
                   value={formData.propertyType}
-                  onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                  onChange={handlePropertyTypeChange}
                   className="w-full px-5 py-3.5 rounded-2xl text-sm border focus:outline-none transition-colors bg-greige/70 border-ash text-charcoal focus:border-champagne font-medium"
                 >
                   {SERVICES_PROJECT_TYPES.map((type) => (
@@ -286,11 +275,11 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
                   className="w-full px-5 py-3.5 rounded-2xl text-sm border focus:outline-none transition-colors bg-greige/70 border-ash text-charcoal focus:border-champagne"
                 >
                   <option value="" disabled>Select Investment Range</option>
-                  <option value="under-25l">Under ₹25 Lakhs</option>
-                  <option value="25l-50l">₹25 Lakhs – ₹50 Lakhs</option>
-                  <option value="50l-1cr">₹50 Lakhs – ₹1.0 Crore</option>
-                  <option value="1cr-2.5cr">₹1.0 Crore – ₹2.5 Crore (Bespoke Villa)</option>
-                  <option value="2.5cr-plus">₹2.5 Crore+ (Signature Estate)</option>
+                  {getInvestmentRanges(formData.propertyType).map((range) => (
+                    <option key={range.value} value={range.value}>
+                      {range.label}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>

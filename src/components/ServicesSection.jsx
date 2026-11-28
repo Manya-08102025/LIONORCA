@@ -4,31 +4,31 @@ export const SERVICES_PROJECT_TYPES = [
   {
     id: 'bespoke-villas',
     title: 'Bespoke Villas',
-    image: '/images/services/bespoke-villas.jpg',
+    image: '/images/services/bespoke-villas.jpg?v=3',
     fallbackImage: '/images/bg-villa.jpg',
   },
   {
     id: 'premium-apartments',
     title: 'Premium Apartments',
-    image: '/images/services/premium-apartments.png',
+    image: '/images/services/premium-apartments.jpg?v=3',
     fallbackImage: '/images/bg-penthouse.jpg',
   },
   {
     id: 'visionary-offices',
     title: 'Visionary Office Spaces',
-    image: '/images/services/visionary-offices.jpg?v=2',
+    image: '/images/services/visionary-offices.jpg?v=3',
     fallbackImage: '/images/hero-slide-1.png',
   },
   {
     id: 'serene-farmhouses',
-    title: 'Serene Farmhouses',
-    image: '/images/services/serene-farmhouses.jpg?v=2',
+    title: 'Serene Farm Houses',
+    image: '/images/services/serene-farmhouses.jpg?v=3',
     fallbackImage: '/images/hero-bright-1.jpg',
   },
   {
     id: 'multistorey-buildings',
     title: 'Multi-storey Buildings',
-    image: '/images/services/multistorey-buildings.jpg?v=2',
+    image: '/images/services/multistorey-buildings.jpg?v=3',
     fallbackImage: '/images/hero-arch-2.jpg',
   },
 ]

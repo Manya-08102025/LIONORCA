@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import ScrollReveal from './ScrollReveal'
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -289,7 +290,7 @@ export default function PortfolioGallery({
 
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 relative z-10">
         {/* ─── Standardized Luxury Section Header (Center-Aligned) ─── */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <ScrollReveal duration={0.7} y={24} className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
             Signature Projects
           </p>
@@ -299,10 +300,10 @@ export default function PortfolioGallery({
           <p className="font-sans text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed font-normal">
             Indore and Central India signature villas, penthouses, and bespoke bungalows delivered with turnkey precision.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* ─── Typology Filter Pills (Centered) ─── */}
-        <div className="flex items-center justify-center gap-2.5 sm:gap-4 mb-10 sm:mb-12 flex-wrap">
+        <ScrollReveal delay={80} duration={0.7} y={20} className="flex items-center justify-center gap-2.5 sm:gap-4 mb-10 sm:mb-12 flex-wrap">
           {TYPOLOGIES.map((typology) => (
             <button
               key={typology}
@@ -317,7 +318,7 @@ export default function PortfolioGallery({
               {typology === 'All' ? 'All Residences' : `${typology}s`}
             </button>
           ))}
-        </div>
+        </ScrollReveal>
 
         {/* ─── 3-Card Sliding Carousel with Floating Luxury Edge Arrows ─── */}
         <div

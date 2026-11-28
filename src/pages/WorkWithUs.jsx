@@ -89,7 +89,7 @@ export default function WorkWithUs() {
             Work With Us
           </h1>
           <p className="font-sans text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto font-normal">
-            Whether you are an architect, designer, contractor, or specialized artisan — collaborate with Lionorca on Central India's finest luxury residences.
+            Whether you are an architect, designer, contractor, or specialized artisan — collaborate with Lionorca on Central India's finest luxury projects.
           </p>
         </ScrollReveal>
       </section>

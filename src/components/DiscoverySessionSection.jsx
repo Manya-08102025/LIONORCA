@@ -2,6 +2,11 @@ import { useState } from 'react'
 import { MessageCircle, CheckCircle2, ArrowRight, AlertCircle, Sparkles, Briefcase } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
 import { trackLeadConversion } from '../utils/analytics.js'
+import {
+  PROJECT_CATEGORIES,
+  getInvestmentRanges,
+  getInvestmentRangeLabel,
+} from '../utils/investmentRanges'
 
 export default function DiscoverySessionSection() {
   const [formData, setFormData] = useState({
@@ -13,9 +18,19 @@ export default function DiscoverySessionSection() {
   })
   const [status, setStatus] = useState('idle')
 
+  const handlePropertyTypeChange = (e) => {
+    const val = e.target.value
+    setFormData((prev) => ({
+      ...prev,
+      propertyType: val,
+      budget: '', // resets any stale selection from previous category
+    }))
+    if (status === 'declined') setStatus('idle')
+  }
+
   const handleBudgetChange = (e) => {
     const val = e.target.value
-    setFormData({ ...formData, budget: val })
+    setFormData((prev) => ({ ...prev, budget: val }))
     if (val === 'under-25l') {
       setStatus('declined')
     } else {
@@ -32,15 +47,7 @@ export default function DiscoverySessionSection() {
 
     setStatus('submitting')
 
-    const budgetLabels = {
-      'under-25l': 'Under ₹25 Lakhs',
-      '25l-50l': '₹25 Lakhs – ₹50 Lakhs',
-      '50l-1cr': '₹50 Lakhs – ₹1.0 Crore',
-      '1cr-2.5cr': '₹1.0 Crore – ₹2.5 Crore (Bespoke Villa)',
-      '2.5cr-plus': '₹2.5 Crore+ (Signature Estate)',
-    }
-
-    const budgetText = budgetLabels[formData.budget] || formData.budget
+    const budgetText = getInvestmentRangeLabel(formData.propertyType, formData.budget)
     const encodedMessage = encodeURIComponent(
       `*New Discovery Session Inquiry | Lionorca Architeriors*\n\n` +
       `*Name:* ${formData.name}\n` +
@@ -90,13 +97,13 @@ export default function DiscoverySessionSection() {
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
-            Final Step • Discovery
+            MOVING AHEAD
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-stone-900 leading-[1.18] mb-4">
             Book a Discovery Session
           </h2>
           <p className="font-sans text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed font-normal">
-            Share your plot details and target budget. Our team will review site viability and match you with the ideal architectural director.
+            Share your project details; our team will review the project's viability and connect with you shortly.
           </p>
         </ScrollReveal>
 
@@ -159,15 +166,14 @@ export default function DiscoverySessionSection() {
                     </label>
                     <select
                       value={formData.propertyType}
-                      onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                      onChange={handlePropertyTypeChange}
                       className="w-full px-6 py-4 rounded-2xl text-base border focus:outline-none transition-colors font-sans bg-stone-50 border-stone-200 text-stone-900 focus:border-[#8E651E] focus:bg-white"
                     >
-                      <option value="Bespoke Villas">Bespoke Villas</option>
-                      <option value="Premium Apartments">Premium Apartments</option>
-                      <option value="Visionary Office Spaces">Visionary Office Spaces</option>
-                      <option value="Serene Farmhouses">Serene Farmhouses</option>
-                      <option value="Multi-storey Buildings">Multi-storey Buildings</option>
-                      <option value="Other / Custom Project">Other / Custom Project</option>
+                      {PROJECT_CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -182,11 +188,11 @@ export default function DiscoverySessionSection() {
                       className="w-full px-6 py-4 rounded-2xl text-base border focus:outline-none transition-colors font-sans bg-stone-50 border-stone-200 text-stone-900 focus:border-[#8E651E] focus:bg-white"
                     >
                       <option value="" disabled>Select Investment Range</option>
-                      <option value="under-25l">Under ₹25 Lakhs</option>
-                      <option value="25l-50l">₹25 Lakhs – ₹50 Lakhs</option>
-                      <option value="50l-1cr">₹50 Lakhs – ₹1.0 Crore</option>
-                      <option value="1cr-2.5cr">₹1.0 Crore – ₹2.5 Crore (Bespoke Villa)</option>
-                      <option value="2.5cr-plus">₹2.5 Crore+ (Signature Estate)</option>
+                      {getInvestmentRanges(formData.propertyType).map((range) => (
+                        <option key={range.value} value={range.value}>
+                          {range.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -219,11 +225,10 @@ export default function DiscoverySessionSection() {
                   <button
                     type="submit"
                     disabled={status === 'declined' || !formData.budget}
-                    className={`w-full py-5 px-6 rounded-2xl text-sm sm:text-base font-sans font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-3 cursor-pointer shadow-sm active:scale-98 ${
-                      status === 'declined' || !formData.budget
-                        ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
-                        : 'bg-stone-900 hover:bg-[#8E651E] text-white'
-                    }`}
+                    className={`w-full py-5 px-6 rounded-2xl text-sm sm:text-base font-sans font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-3 cursor-pointer shadow-sm active:scale-98 ${status === 'declined' || !formData.budget
+                      ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                      : 'bg-stone-900 hover:bg-[#8E651E] text-white'
+                      }`}
                   >
                     <Sparkles size={18} />
                     <span>Submit Discovery Session Request</span>
@@ -239,9 +244,9 @@ export default function DiscoverySessionSection() {
                   <button
                     onClick={handleDirectWhatsApp}
                     type="button"
-                    className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-stone-300 text-stone-800 hover:text-[#8E651E] hover:border-[#8E651E] hover:bg-stone-50 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white border border-[#25D366] hover:border-[#20ba59] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-[#25D366]/20 active:scale-95"
                   >
-                    <MessageCircle size={17} className="text-[#8E651E]" />
+                    <MessageCircle size={18} className="fill-white stroke-none" />
                     <span>Chat Directly on WhatsApp</span>
                   </button>
                 </div>

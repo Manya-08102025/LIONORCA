@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import ScrollReveal from '../components/ScrollReveal'
 import {
   AlertTriangle,
   Clock,
@@ -110,7 +111,7 @@ export default function Advantage({ onOpenConsult }) {
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#D1B67F]/10 rounded-full blur-3xl pointer-events-none -z-0" />
         <div className="absolute top-1/3 left-10 w-72 h-72 bg-slate-200/40 rounded-full blur-3xl pointer-events-none -z-0" />
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
+        <ScrollReveal duration={0.7} y={24} className="max-w-4xl mx-auto text-center relative z-10">
           {/* Sub-heading / Tagline */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D1B67F]/15 border border-[#D1B67F]/30 text-[#9E7D3B] text-xs font-semibold uppercase tracking-[0.22em] mb-6 shadow-sm">
             <Sparkles size={13} className="text-[#D1B67F]" />
@@ -151,7 +152,7 @@ export default function Advantage({ onOpenConsult }) {
               <span>Explore Our 5-Step Model</span>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* =========================================================================
@@ -160,7 +161,7 @@ export default function Advantage({ onOpenConsult }) {
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <ScrollReveal duration={0.7} y={24} className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-sans tracking-[0.25em] uppercase text-rose-600 font-semibold block mb-3">
               The Reality of Industry Chaos
             </span>
@@ -171,7 +172,7 @@ export default function Advantage({ onOpenConsult }) {
               Why 80% of independent luxury home projects exceed budgets by 30%+ and suffer from
               exhausting vendor disagreements.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Visual Callout Boxes */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -222,7 +223,7 @@ export default function Advantage({ onOpenConsult }) {
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF]">
         <div className="max-w-5xl mx-auto">
           {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <ScrollReveal duration={0.7} y={24} className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-sans tracking-[0.25em] uppercase text-[#9E7D3B] font-semibold block mb-3">
               Direct Side-by-Side Comparison
             </span>
@@ -233,7 +234,7 @@ export default function Advantage({ onOpenConsult }) {
               We replaced fragmented contractors and opaque billing with a unified, accountable
               master model.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Side-by-Side Dynamic Comparison Grid */}
           <div className="rounded-3xl border border-slate-200 overflow-hidden shadow-lg bg-white">
@@ -314,7 +315,7 @@ export default function Advantage({ onOpenConsult }) {
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-t border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <ScrollReveal duration={0.7} y={24} className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-sans tracking-[0.25em] uppercase text-[#9E7D3B] font-semibold block mb-3">
               Uncompromising Foundations
             </span>
@@ -325,7 +326,7 @@ export default function Advantage({ onOpenConsult }) {
               Three pillars designed to safeguard your capital, preserve your time, and elevate
               your architectural vision.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* 3 Columns Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -374,7 +375,7 @@ export default function Advantage({ onOpenConsult }) {
         <div className="absolute top-0 right-0 w-80 h-80 bg-[#D1B67F]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
+        <ScrollReveal duration={0.7} y={24} className="max-w-4xl mx-auto text-center relative z-10">
           <span className="inline-block text-xs font-sans tracking-[0.25em] uppercase text-[#D1B67F] font-semibold mb-4">
             Begin With Absolute Certainty
           </span>
@@ -402,7 +403,7 @@ export default function Advantage({ onOpenConsult }) {
               <span>View Architect Roster</span>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   )

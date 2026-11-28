@@ -9,6 +9,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { PROJECTS, TYPOLOGIES, ProjectCard } from '../components/PortfolioGallery'
+import ScrollReveal from '../components/ScrollReveal'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -115,35 +116,39 @@ export default function Projects({ onOpenConsult, onBack, projects: propProjects
         </div>
 
         {/* ─── Editorial Header (Standardized Typography) ─── */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
-            Curated Residential Portfolio
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-stone-900 leading-[1.18] mb-4">
-            All Signature Projects &amp; Residences
-          </h1>
-          <p className="font-sans text-sm sm:text-base text-stone-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            Indore and Central India signature villas, penthouses, and bespoke bungalows delivered with single-contract turnkey precision and singular accountability.
-          </p>
-        </div>
+        <ScrollReveal duration={0.7} y={24}>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
+              Curated Residential Portfolio
+            </p>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-stone-900 leading-[1.18] mb-4">
+              All Signature Projects &amp; Residences
+            </h1>
+            <p className="font-sans text-sm sm:text-base text-stone-600 leading-relaxed font-normal max-w-2xl mx-auto">
+              Indore and Central India signature villas, penthouses, and bespoke bungalows delivered with single-contract turnkey precision and singular accountability.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* ─── Typology Filter Pills ─── */}
-        <div className="flex items-center justify-center gap-2.5 sm:gap-4 mb-12 sm:mb-16 flex-wrap">
-          {TYPOLOGIES.map((typology) => (
-            <button
-              key={typology}
-              onClick={() => setSelectedTypology(typology)}
-              type="button"
-              className={`px-6 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-sans font-semibold tracking-wider transition-all cursor-pointer ${
-                selectedTypology === typology
-                  ? 'bg-stone-900 text-white shadow-xs'
-                  : 'bg-white/90 hover:bg-white text-stone-700 border border-stone-200 hover:text-stone-900'
-              }`}
-            >
-              {typology === 'All' ? 'All Residences' : `${typology}s`}
-            </button>
-          ))}
-        </div>
+        <ScrollReveal delay={80} duration={0.7} y={20}>
+          <div className="flex items-center justify-center gap-2.5 sm:gap-4 mb-12 sm:mb-16 flex-wrap">
+            {TYPOLOGIES.map((typology) => (
+              <button
+                key={typology}
+                onClick={() => setSelectedTypology(typology)}
+                type="button"
+                className={`px-6 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-sans font-semibold tracking-wider transition-all cursor-pointer ${
+                  selectedTypology === typology
+                    ? 'bg-stone-900 text-white shadow-xs'
+                    : 'bg-white/90 hover:bg-white text-stone-700 border border-stone-200 hover:text-stone-900'
+                }`}
+              >
+                {typology === 'All' ? 'All Residences' : `${typology}s`}
+              </button>
+            ))}
+          </div>
+        </ScrollReveal>
 
         {/* ─── All Projects Full Grid ─── */}
         <motion.div

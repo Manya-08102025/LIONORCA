@@ -1,5 +1,6 @@
 import React from 'react'
 import { ArrowUpRight, Check, AlertCircle, Sparkles } from 'lucide-react'
+import ScrollReveal from './ScrollReveal'
 
 export default function ProblemPromiseSection({ onOpenConsult }) {
   const points = [
@@ -27,7 +28,7 @@ export default function ProblemPromiseSection({ onOpenConsult }) {
     <section className="relative w-full bg-transparent text-sol-espresso py-20 sm:py-28 px-5 sm:px-8 lg:px-16 border-t border-sol-border/60">
       <div className="max-w-7xl mx-auto">
           {/* Editorial Headline & Subheading */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 border-b border-sol-border">
+          <ScrollReveal duration={0.7} y={24} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 border-b border-sol-border">
             <div>
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-semibold sm:font-bold text-[#1E1D1C] leading-[1.12] tracking-tight">
                 Building a luxury home <br />
@@ -47,7 +48,7 @@ export default function ProblemPromiseSection({ onOpenConsult }) {
                 <span>Metro Delivery</span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Layered Architectural Comparison Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-14 items-stretch">

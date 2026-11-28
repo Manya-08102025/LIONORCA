@@ -14,28 +14,6 @@ import {
   LayoutGrid,
 } from 'lucide-react'
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-}
-
 export const ARCHITECTS = [
   {
     id: 1,
@@ -317,17 +295,19 @@ export default function ArchitectShowcase({ onSelectArchitect, architects: propA
 
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 relative z-10">
         {/* ─── Standardized Luxury Section Header (Center-Aligned) ─── */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
-            Curated Architectural Network
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-stone-900 leading-[1.18] mb-4">
-            Handpicked Architects
-          </h2>
-          <p className="font-sans text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed font-normal">
-            Indore, Mumbai, and Delhi architectural masters matched to your site and aesthetic with guaranteed turnkey delivery.
-          </p>
-        </div>
+        <ScrollReveal duration={0.7} y={24}>
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <p className="text-xs sm:text-sm font-sans font-bold uppercase tracking-[0.25em] text-[#8E651E] mb-3">
+              CURATED DESIGN FIRMS NETWORK
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-stone-900 leading-[1.18] mb-4">
+              Handpicked Interior Architects
+            </h2>
+            <p className="font-sans text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed font-normal">
+              From Indore to pan-India, design masters matched to your vision and aesthetic with guaranteed complete delivery.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* ─── 3-Card Sliding Carousel with Luxury Floating Edge Arrows ─── */}
         <div
@@ -370,11 +350,18 @@ export default function ArchitectShowcase({ onSelectArchitect, architects: propA
                   style={{ width: `${100 / cardsPerView}%` }}
                   className="shrink-0 px-3 sm:px-4 h-auto flex flex-col"
                 >
-                  <ArchitectCard
-                    architect={architect}
-                    index={index}
-                    onSelect={setActiveProfile}
-                  />
+                  <ScrollReveal
+                    delay={(index % cardsPerView) * 100}
+                    duration={0.7}
+                    y={24}
+                    className="h-full flex flex-col"
+                  >
+                    <ArchitectCard
+                      architect={architect}
+                      index={index}
+                      onSelect={setActiveProfile}
+                    />
+                  </ScrollReveal>
                 </div>
               ))}
             </div>
@@ -399,26 +386,28 @@ export default function ArchitectShowcase({ onSelectArchitect, architects: propA
         </div>
 
         {/* ─── "View All Architects" Action Button (Navigates to Dedicated Clutter-Free Page) ─── */}
-        <div className="mt-12 sm:mt-16 flex justify-center">
-          <a
-            href="/architects"
-            onClick={(e) => {
-              e.preventDefault()
-              if (onViewAll) {
-                onViewAll()
-              } else {
-                window.history.pushState({}, '', '/architects')
-                window.dispatchEvent(new PopStateEvent('popstate'))
-                window.scrollTo({ top: 0, behavior: 'instant' })
-              }
-            }}
-            className="py-4 px-8 sm:px-10 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-sans font-bold text-xs sm:text-sm tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_6px_25px_rgba(0,0,0,0.15)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.22)] active:scale-95 flex items-center gap-3 cursor-pointer border border-stone-800 group"
-          >
-            <LayoutGrid size={16} className="text-[#DEB853]" />
-            <span>View All Architects ({architectList.length})</span>
-            <ArrowUpRight size={15} className="text-[#DEB853] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
+        <ScrollReveal delay={100} duration={0.7} y={20}>
+          <div className="mt-12 sm:mt-16 flex justify-center">
+            <a
+              href="/architects"
+              onClick={(e) => {
+                e.preventDefault()
+                if (onViewAll) {
+                  onViewAll()
+                } else {
+                  window.history.pushState({}, '', '/architects')
+                  window.dispatchEvent(new PopStateEvent('popstate'))
+                  window.scrollTo({ top: 0, behavior: 'instant' })
+                }
+              }}
+              className="py-4 px-8 sm:px-10 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-sans font-bold text-xs sm:text-sm tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_6px_25px_rgba(0,0,0,0.15)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.22)] active:scale-95 flex items-center gap-3 cursor-pointer border border-stone-800 group"
+            >
+              <LayoutGrid size={16} className="text-[#DEB853]" />
+              <span>VIEW ALL DESIGN FIRMS</span>
+              <ArrowUpRight size={15} className="text-[#DEB853] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </ScrollReveal>
       </div>
 
       {/* ═══════════════════════════════════════════════════

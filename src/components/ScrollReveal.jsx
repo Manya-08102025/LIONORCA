@@ -4,16 +4,20 @@ import { motion } from 'framer-motion'
 /**
  * ScrollReveal
  * High-end editorial scroll-reveal component powered by Framer Motion.
- * Smoothly animates in every time the user scrolls up and down (once: false).
- * Elements glide softly up with high-contrast visibility.
+ * Standardized fluid/pop-up transition applied across all headings & animated elements.
+ * Continuous scroll replay via once: false and safe viewport thresholds.
  */
 export default function ScrollReveal({
   children,
   className = '',
   delay = 0,
   duration = 0.7,
-  y = 26,
+  y = 24,
   style = {},
+  once = false,
+  amount = 0.15,
+  margin = '0px 0px -40px 0px',
+  animation, // destructure to prevent unknown DOM attribute warnings
   ...props
 }) {
   // Convert milliseconds if passed (e.g. 850ms -> 0.85s) to prevent frozen opacity
@@ -24,7 +28,7 @@ export default function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={{ once, amount, margin }}
       transition={{
         duration: durationSec,
         delay: delaySec,

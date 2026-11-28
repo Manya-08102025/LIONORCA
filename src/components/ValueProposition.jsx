@@ -8,6 +8,10 @@ export default function ValueProposition() {
       desc: 'You have to manage the architect, different contractors, and daily labor yourself. It turns into a constant headache.',
     },
     {
+      title: 'Civil & Interior Coordination – The Haunting Tales',
+      desc: 'Interior team enters when most of the ground changes are already missed by the civil team & you end up either compromising or paying the damages.',
+    },
+    {
       title: 'No One Takes Responsibility',
       desc: 'When something goes wrong, the architect blames the builder and the builder blames the drawings. Nobody owns the mistake.',
     },
@@ -19,16 +23,16 @@ export default function ValueProposition() {
       title: 'Multiple Authorities – Pending Decisions',
       desc: 'Without clear ground rules defining authority, decision-making breaks down and causes significant delays.',
     },
-    {
-      title: 'Civil & Interior Coordination – The Haunting Tales',
-      desc: 'Interior team enters when most of the ground changes are already missed by the civil team & you end up either compromising or paying the damages.',
-    },
   ]
 
   const lionorcaItems = [
     {
       title: 'Everything at One Place',
       desc: 'You talk to just one team. Lionorca handles the architects, contractors, materials, and daily site work for you.',
+    },
+    {
+      title: 'Single Point Coordination for Both Civil & Interior',
+      desc: "Whether it's a civil or interior work, everything will flow through Lionorca's execution funnel. We decide who will enter & when.",
     },
     {
       title: 'We manage responsibilities from every end.',
@@ -41,10 +45,6 @@ export default function ValueProposition() {
     {
       title: 'Predefined Authorities',
       desc: 'Clearly establishes decision-makers and timelines before design work starts.',
-    },
-    {
-      title: 'Single Point Coordination for Both Civil & Interior',
-      desc: "Whether it's a civil or interior work, everything will flow through Lionorca's execution funnel. We decide who will enter & when.",
     },
   ]
 

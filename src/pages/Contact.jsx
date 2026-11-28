@@ -1,6 +1,12 @@
 import { useState } from 'react'
 import { MapPin, Phone, Mail, MessageCircle, Shield, CheckCircle2, AlertCircle, ArrowRight, Clock } from 'lucide-react'
+import ScrollReveal from '../components/ScrollReveal'
 import { trackLeadConversion } from '../utils/analytics.js'
+import {
+  PROJECT_CATEGORIES,
+  getInvestmentRanges,
+  getInvestmentRangeLabel,
+} from '../utils/investmentRanges'
 
 function InstagramIcon({ size = 16, className = '' }) {
   return (
@@ -47,9 +53,19 @@ export default function Contact({ onOpenConsult }) {
   })
   const [status, setStatus] = useState('idle')
 
+  const handlePropertyTypeChange = (e) => {
+    const value = e.target.value
+    setFormData((prev) => ({
+      ...prev,
+      propertyType: value,
+      budget: '', // resets any stale selection from previous category
+    }))
+    if (status === 'declined') setStatus('idle')
+  }
+
   const handleBudgetChange = (e) => {
     const value = e.target.value
-    setFormData({ ...formData, budget: value })
+    setFormData((prev) => ({ ...prev, budget: value }))
     if (value === 'under-25l') {
       setStatus('declined')
     } else {
@@ -66,15 +82,7 @@ export default function Contact({ onOpenConsult }) {
 
     setStatus('submitting')
 
-    const budgetLabels = {
-      'under-25l': 'Under ₹25 Lakhs',
-      '25l-50l': '₹25 Lakhs – ₹50 Lakhs',
-      '50l-1cr': '₹50 Lakhs – ₹1.0 Crore',
-      '1cr-2.5cr': '₹1.0 Crore – ₹2.5 Crore (Bespoke Villa)',
-      '2.5cr-plus': '₹2.5 Crore+ (Signature Estate)',
-    }
-
-    const budgetText = budgetLabels[formData.budget] || formData.budget
+    const budgetText = getInvestmentRangeLabel(formData.propertyType, formData.budget)
     const encodedMessage = encodeURIComponent(
       `*New Discovery Session Inquiry | Lionorca Architeriors*\n\n` +
       `*Name:* ${formData.name}\n` +
@@ -99,7 +107,7 @@ export default function Contact({ onOpenConsult }) {
     <div className="pt-20 sm:pt-24 min-h-screen bg-[#FFFFFF] text-[#0F172A]">
       {/* Header */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#F8FAFC] to-[#FFFFFF] border-b border-slate-100 text-center">
-        <div className="max-w-3xl mx-auto">
+        <ScrollReveal duration={0.7} y={24} className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D1B67F]/15 border border-[#D1B67F]/30 text-[#8E651E] text-xs font-bold uppercase tracking-[0.25em] mb-3">
             <Shield size={13} className="text-[#8E651E]" />
             <span>Dedicated Consultation</span>
@@ -110,14 +118,15 @@ export default function Contact({ onOpenConsult }) {
           <p className="font-sans text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed font-normal">
             Schedule an in-person or virtual discovery session with our turnkey luxury directors in Indore.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Main Grid: Form + Office Coordinates */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Form Column */}
-          <div className="lg:col-span-7 bg-[#FFFFFF] border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg">
+          <ScrollReveal duration={0.7} y={24} className="lg:col-span-7">
+            <div className="bg-[#FFFFFF] border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg h-full">
             <div className="mb-8">
               <h2 className="font-serif text-2xl font-bold text-[#0F172A] mb-2">
                 Book Your Discovery Session
@@ -194,15 +203,14 @@ export default function Contact({ onOpenConsult }) {
                     </label>
                     <select
                       value={formData.propertyType}
-                      onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                      onChange={handlePropertyTypeChange}
                       className="w-full px-4 py-3 rounded-xl text-sm border border-slate-300 focus:outline-none focus:border-[#D1B67F] transition-colors bg-white"
                     >
-                      <option value="Bespoke Villas">Bespoke Villas</option>
-                      <option value="Premium Apartments">Premium Apartments</option>
-                      <option value="Visionary Office Spaces">Visionary Office Spaces</option>
-                      <option value="Serene Farmhouses">Serene Farmhouses</option>
-                      <option value="Multi-storey Buildings">Multi-storey Buildings</option>
-                      <option value="Other / Custom Project">Other / Custom Project</option>
+                      {PROJECT_CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -217,11 +225,11 @@ export default function Contact({ onOpenConsult }) {
                       className="w-full px-4 py-3 rounded-xl text-sm border border-slate-300 focus:outline-none focus:border-[#D1B67F] transition-colors bg-white"
                     >
                       <option value="" disabled>Select Investment Range</option>
-                      <option value="under-25l">Under ₹25 Lakhs</option>
-                      <option value="25l-50l">₹25 Lakhs – ₹50 Lakhs</option>
-                      <option value="50l-1cr">₹50 Lakhs – ₹1.0 Crore</option>
-                      <option value="1cr-2.5cr">₹1.0 Crore – ₹2.5 Crore (Bespoke Villa)</option>
-                      <option value="2.5cr-plus">₹2.5 Crore+ (Signature Estate)</option>
+                      {getInvestmentRanges(formData.propertyType).map((range) => (
+                        <option key={range.value} value={range.value}>
+                          {range.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -266,10 +274,11 @@ export default function Contact({ onOpenConsult }) {
                 </div>
               </form>
             )}
-          </div>
+            </div>
+          </ScrollReveal>
 
           {/* Details Column */}
-          <div className="lg:col-span-5 space-y-6">
+          <ScrollReveal delay={100} duration={0.7} y={24} className="lg:col-span-5 space-y-6">
             <div className="bg-[#F8FAFC] border border-slate-200 rounded-3xl p-6 sm:p-8">
               <h3 className="font-serif text-xl font-bold text-[#0F172A] mb-4">
                 Indore Design Headquarters
@@ -359,7 +368,7 @@ export default function Contact({ onOpenConsult }) {
                 </li>
               </ul>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>
