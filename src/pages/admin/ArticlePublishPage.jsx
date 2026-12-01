@@ -1,10 +1,11 @@
 import { useState, useRef } from 'react'
 import { Calendar, CheckCircle2, FileText, Bold, Italic, Heading3, Quote, List, Eye, Edit2 } from 'lucide-react'
 import ImageUploader from '../../components/admin/ImageUploader'
+import CmsItemList from '../../components/admin/CmsItemList'
 import { useSimpleCms } from '../../context/admin/SimpleCmsContext'
 
 export default function ArticlePublishPage() {
-  const { publishArticle } = useSimpleCms()
+  const { articles, publishArticle, deleteArticle } = useSimpleCms()
 
   const [formData, setFormData] = useState({
     title: '',
@@ -260,6 +261,19 @@ export default function ArticlePublishPage() {
           </div>
         </form>
       </div>
+
+      <CmsItemList
+        title="Published Media & Insights"
+        emptyText="No custom media articles published yet."
+        items={articles}
+        onDelete={deleteArticle}
+        getItemMeta={(item) => ({
+          id: item.id,
+          title: item.title,
+          subtitle: item.date,
+          image: item.cover_image,
+        })}
+      />
     </div>
   )
 }

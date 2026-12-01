@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { MapPin, CheckCircle2, Home } from 'lucide-react'
 import ImageUploader from '../../components/admin/ImageUploader'
+import CmsItemList from '../../components/admin/CmsItemList'
 import { useSimpleCms } from '../../context/admin/SimpleCmsContext'
 
 export default function ProjectPublishPage() {
-  const { publishProject } = useSimpleCms()
+  const { projects, publishProject, deleteProject } = useSimpleCms()
 
   const [formData, setFormData] = useState({
     title: '',
@@ -144,6 +145,19 @@ export default function ProjectPublishPage() {
           </div>
         </form>
       </div>
+
+      <CmsItemList
+        title="Published Signature Projects"
+        emptyText="No custom signature projects published yet."
+        items={projects}
+        onDelete={deleteProject}
+        getItemMeta={(item) => ({
+          id: item.id,
+          title: item.title,
+          subtitle: item.subtitle,
+          image: item.image_url,
+        })}
+      />
     </div>
   )
 }

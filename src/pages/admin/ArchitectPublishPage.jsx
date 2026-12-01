@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { MapPin, CheckCircle2, UserCheck, ArrowRight } from 'lucide-react'
 import ImageUploader from '../../components/admin/ImageUploader'
+import CmsItemList from '../../components/admin/CmsItemList'
 import { useSimpleCms } from '../../context/admin/SimpleCmsContext'
 
 export default function ArchitectPublishPage() {
-  const { publishArchitect } = useSimpleCms()
+  const { architects, publishArchitect, deleteArchitect } = useSimpleCms()
 
   const [formData, setFormData] = useState({
     name: '',
@@ -160,6 +161,19 @@ export default function ArchitectPublishPage() {
           </div>
         </form>
       </div>
+
+      <CmsItemList
+        title="Published Architect Cards"
+        emptyText="No custom architect cards published yet."
+        items={architects}
+        onDelete={deleteArchitect}
+        getItemMeta={(item) => ({
+          id: item.id,
+          title: item.name,
+          subtitle: [item.location, item.specialization].filter(Boolean).join(' • '),
+          image: item.image_url,
+        })}
+      />
     </div>
   )
 }
