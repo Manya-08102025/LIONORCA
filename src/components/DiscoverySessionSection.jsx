@@ -55,7 +55,7 @@ export default function DiscoverySessionSection() {
       `*Expected Investment Range:* ${budgetText}\n` +
       `*Type of Project:* ${formData.propertyType}\n` +
       `*Approximate Area & Location:* ${formData.plotLocation || 'Indore & Central India'}\n\n` +
-      `_Hello! I would like to schedule a formal Discovery Session with the Lionorca team._`
+      `_Hello! I would like to schedule a formal Discovery Session with the team Lionorca._`
     )
 
     // GA4 Lead Conversion Event
@@ -69,8 +69,8 @@ export default function DiscoverySessionSection() {
 
   const handleDirectWhatsApp = () => {
     const defaultMsg = encodeURIComponent(
-      `*Quick Consultation Request | Lionorca Architeriors*\n\n` +
-      `_Hello! I would like to speak directly with the founder regarding turnkey villa construction in Indore._`
+      `*Lionorca Architeriors*\n\n` +
+      `_Hello Team Lionorca ! I would like to connect regarding our project ._`
     )
     window.open(`https://wa.me/919755667695?text=${defaultMsg}`, '_blank')
   }

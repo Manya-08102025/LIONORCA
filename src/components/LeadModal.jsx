@@ -146,7 +146,7 @@ export default function LeadModal({ isOpen, onClose, preselectedArchitect = null
       (preselectedArchitect?.style ? `*Preferred Architect:* ${preselectedArchitect.name}\n` : '') +
       `*Project Scope / Area:* ${formData.projectNeeds || 'Turnkey luxury home design and construction'}\n\n` +
       `---\n` +
-      `_Hello! I would like to schedule a consultation for my upcoming project in Indore._`
+      `_Hello! I would like to schedule a formal Discovery Session with the team Lionorca._`
     )
 
     // GA4 Lead Conversion Event

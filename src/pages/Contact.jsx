@@ -91,7 +91,7 @@ export default function Contact({ onOpenConsult }) {
       `*Expected Investment Range:* ${budgetText}\n` +
       `*Type of Project:* ${formData.propertyType}\n` +
       `*Approximate Area & Location:* ${formData.notes || 'Full Turnkey Planning & Execution'}\n\n` +
-      `_Hello! I would like to schedule a dedicated Discovery Session with the Lionorca team._`
+      `_Hello! I would like to schedule a formal Discovery Session with the team Lionorca._`
     )
 
     // GA4 Lead Conversion Event

@@ -5,7 +5,7 @@ export default function FloatingWhatsApp() {
   const [isVisible, setIsVisible] = useState(false)
   const targetPhone = '919755667695'
   const message = encodeURIComponent(
-    'Hello Lionorca Team! I would like to inquire about designing and building our home in Indore.'
+    `*Lionorca Architeriors*\n\n_Hello Team Lionorca ! I would like to connect regarding our project ._`
   )
   const whatsappUrl = `https://wa.me/${targetPhone}?text=${message}`
 
