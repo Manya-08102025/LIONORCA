@@ -3,21 +3,15 @@ import { createClient } from '@supabase/supabase-js'
 const URL_STORAGE_KEY = 'lionorca_supabase_url'
 const ANON_KEY_STORAGE_KEY = 'lionorca_supabase_anon_key'
 
-// Known retired/non-existent project hosts that must never be used silently
-const DEPRECATED_SUPABASE_HOSTS = ['fuqlchwlmvbgmhvxnnza.supabase.co']
+const DEFAULT_SUPABASE_URL = 'https://fuqlchwlmvbgmhvxnnza.supabase.co'
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_n4BbRQle8Fl8uOvhYbLs8Q_YJyWt6oF'
 
 export const SUPABASE_REGION = 'ap-south-1'
-
-export function isDeprecatedSupabaseHost(url) {
-  if (!url) return false
-  const lower = url.toLowerCase()
-  return DEPRECATED_SUPABASE_HOSTS.some((host) => lower.includes(host))
-}
 
 export function isValidSupabaseUrl(url) {
   if (!url || typeof url !== 'string') return false
   const trimmed = url.trim()
-  if (!trimmed || isDeprecatedSupabaseHost(trimmed)) return false
+  if (!trimmed) return false
   try {
     const parsed = new URL(trimmed)
     return parsed.protocol === 'https:' && Boolean(parsed.hostname)
@@ -29,27 +23,24 @@ export function isValidSupabaseUrl(url) {
 export function getSupabaseUrl() {
   const envUrl =
     typeof import.meta !== 'undefined' ? import.meta.env?.VITE_SUPABASE_URL?.trim() : ''
-  if (envUrl) {
-    return isDeprecatedSupabaseHost(envUrl) ? '' : envUrl.replace(/\/+$/, '')
+  if (envUrl && isValidSupabaseUrl(envUrl)) {
+    return envUrl.replace(/\/+$/, '')
   }
 
   if (typeof window !== 'undefined') {
     const fromStorage = localStorage.getItem(URL_STORAGE_KEY)?.trim()
-    if (fromStorage) {
-      if (isDeprecatedSupabaseHost(fromStorage)) {
-        localStorage.removeItem(URL_STORAGE_KEY)
-        return ''
-      }
+    if (fromStorage && isValidSupabaseUrl(fromStorage)) {
       return fromStorage.replace(/\/+$/, '')
     }
   }
-  return ''
+
+  return DEFAULT_SUPABASE_URL
 }
 
 export function saveSupabaseUrl(url) {
   if (typeof window === 'undefined') return
   const trimmed = url ? url.trim().replace(/\/+$/, '') : ''
-  if (trimmed && !isDeprecatedSupabaseHost(trimmed)) {
+  if (trimmed && isValidSupabaseUrl(trimmed)) {
     localStorage.setItem(URL_STORAGE_KEY, trimmed)
   } else {
     localStorage.removeItem(URL_STORAGE_KEY)
@@ -65,7 +56,8 @@ export function getSupabaseAnonKey() {
     const fromStorage = localStorage.getItem(ANON_KEY_STORAGE_KEY)?.trim()
     if (fromStorage) return fromStorage
   }
-  return ''
+
+  return DEFAULT_SUPABASE_ANON_KEY
 }
 
 export function saveSupabaseAnonKey(key) {
@@ -98,13 +90,11 @@ export function getSupabaseProjectId(urlOverride = null) {
   }
 }
 
-// Backwards-compatible snapshots (prefer dynamic helpers above)
 export const supabaseUrl = getSupabaseUrl()
 export const isAnonKeySet = Boolean(getSupabaseAnonKey())
 export const isSupabaseConfigured = hasSupabaseConfig()
 export const SUPABASE_PROJECT_ID = getSupabaseProjectId()
 
-// Create a Supabase client only when both URL and key are validly configured
 export function createConfiguredClient(customKey = null, customUrl = null) {
   const url = (customUrl ?? getSupabaseUrl()).trim()
   const key = (customKey ?? getSupabaseAnonKey()).trim()
@@ -131,25 +121,14 @@ export const supabase = createConfiguredClient()
  * Verify that the configured Supabase host actually resolves and responds.
  */
 export async function checkSupabaseHealth(urlOverride = null, keyOverride = null) {
-  const rawEnvUrl =
-    typeof import.meta !== 'undefined' ? import.meta.env?.VITE_SUPABASE_URL?.trim() : ''
   const url = (urlOverride ?? getSupabaseUrl()).trim()
   const key = (keyOverride ?? getSupabaseAnonKey()).trim()
-
-  if (isDeprecatedSupabaseHost(rawEnvUrl) || isDeprecatedSupabaseHost(url)) {
-    return {
-      ok: false,
-      status: 'unreachable',
-      message:
-        'Configured Supabase host is retired/non-existent. Update VITE_SUPABASE_URL with an active project URL.',
-    }
-  }
 
   if (!url || !isValidSupabaseUrl(url)) {
     return {
       ok: false,
       status: 'unconfigured',
-      message: 'Supabase URL is not configured. Using local fallback mode.',
+      message: 'Supabase URL is not configured or invalid.',
     }
   }
 
@@ -157,7 +136,7 @@ export async function checkSupabaseHealth(urlOverride = null, keyOverride = null
     return {
       ok: false,
       status: 'missing_key',
-      message: 'Supabase Anon Key is missing. Paste your anon key or use local fallback mode.',
+      message: 'Supabase Anon/Publishable Key is missing.',
     }
   }
 
@@ -192,7 +171,7 @@ export async function checkSupabaseHealth(urlOverride = null, keyOverride = null
       return {
         ok: false,
         status: 'invalid_key',
-        message: `Reached ${host}, but the Anon Key was rejected (HTTP ${res.status}).`,
+        message: `Reached ${host}, but the API key was rejected (HTTP ${res.status}).`,
       }
     }
     return {
@@ -204,7 +183,7 @@ export async function checkSupabaseHealth(urlOverride = null, keyOverride = null
     return {
       ok: false,
       status: 'unreachable',
-      message: `Cannot reach ${host}. The project may be paused/deleted or blocked by DNS/network.`,
+      message: `Cannot reach ${host}. Check your internet/DNS connection or verify the Supabase project is active.`,
     }
   }
 }
@@ -225,7 +204,7 @@ export function formatSupabaseError(err, urlOverride = null) {
       raw
     )
   ) {
-    return `Unable to reach ${host}. Check your internet/DNS or update your Supabase URL & Anon Key below.`
+    return `Unable to reach ${host}. Check your internet/DNS or verify your Supabase configuration.`
   }
   return raw || 'Authentication failed. Please check your credentials.'
 }
@@ -240,7 +219,7 @@ export async function uploadImageToSupabase(file, bucketName = 'public-assets') 
 
   const client = getClient()
   if (!client) {
-    throw new Error('Supabase Storage is not configured. Connect an active Supabase URL & Anon Key first.')
+    throw new Error('Supabase Storage is not configured. Connect an active Supabase URL & key first.')
   }
 
   const fileExt = file.name ? file.name.split('.').pop() : 'jpg'

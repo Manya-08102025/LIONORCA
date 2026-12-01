@@ -22,7 +22,6 @@ export default function LoginPage() {
     anonKey,
     connectionStatus,
     connectionMessage,
-    recheckConnection,
     updateSupabaseConfig,
     resetSupabaseConfig,
     projectId,
@@ -80,7 +79,9 @@ export default function LoginPage() {
   const isErrorState =
     connectionStatus === 'unreachable' ||
     connectionStatus === 'invalid_key' ||
-    connectionStatus === 'error'
+    connectionStatus === 'error' ||
+    connectionStatus === 'unconfigured' ||
+    connectionStatus === 'missing_key'
 
   return (
     <div className="min-h-screen bg-[#FBFBFA] flex items-center justify-center px-4 py-12 font-sans antialiased text-neutral-800">
@@ -121,7 +122,7 @@ export default function LoginPage() {
                     onClick={handleClearConfig}
                     className="font-semibold underline hover:text-amber-950 cursor-pointer"
                   >
-                    Use Local Mode
+                    Reset Overrides
                   </button>
                 </div>
               </div>
@@ -225,7 +226,7 @@ export default function LoginPage() {
                 <Key size={12} />
                 <span>
                   {isConnected
-                    ? '✓ Supabase Connected (Manage)'
+                    ? '✓ Supabase Auth Connected'
                     : 'Configure Supabase Connection'}
                 </span>
               </button>
@@ -245,13 +246,13 @@ export default function LoginPage() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-medium text-neutral-600 mb-1">
-                    Supabase Anon Key (JWT)
+                    Supabase Publishable / Anon Key
                   </label>
                   <input
                     type="password"
                     value={pastedKey}
                     onChange={(e) => setPastedKey(e.target.value)}
-                    placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+                    placeholder="sb_publishable_... or eyJhbGci..."
                     className="w-full px-3 py-1.5 bg-white rounded-lg text-xs text-neutral-900 border border-neutral-200 focus:outline-none"
                   />
                 </div>
@@ -290,15 +291,10 @@ export default function LoginPage() {
                 <ShieldCheck size={13} className="text-emerald-500" />
                 <span>Supabase: {projectId} ({region})</span>
               </>
-            ) : isErrorState ? (
+            ) : (
               <>
                 <AlertTriangle size={13} className="text-amber-500" />
                 <span>Supabase Unreachable{projectId ? ` (${projectId})` : ''}</span>
-              </>
-            ) : (
-              <>
-                <ShieldCheck size={13} className="text-neutral-400" />
-                <span>Local Fallback Mode (Supabase Not Configured)</span>
               </>
             )}
           </div>
@@ -306,7 +302,7 @@ export default function LoginPage() {
 
         {/* Subtle Footer */}
         <p className="mt-6 text-center text-xs text-neutral-400 font-normal">
-          Lionorca Architeriors &bull; Founder CMS Portal
+          Lionorca Architeriors &bull; Supabase Protected
         </p>
       </div>
     </div>
