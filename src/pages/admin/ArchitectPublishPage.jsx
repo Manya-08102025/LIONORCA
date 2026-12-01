@@ -120,6 +120,13 @@ export default function ArchitectPublishPage() {
             onChange={(url) => setFormData({ ...formData, imageUrl: url })}
             label="Profile Image"
             hint="Upload or paste image URL (Portrait or Elevation)"
+            defaultAspectId="4:5"
+            aspectPresets={[
+              { id: '4:5', label: '4:5 Portrait', ratio: 4 / 5 },
+              { id: '3:4', label: '3:4 Portrait', ratio: 3 / 4 },
+              { id: '1:1', label: '1:1 Square', ratio: 1 },
+              { id: '16:9', label: '16:9 Landscape', ratio: 16 / 9 },
+            ]}
           />
 
           {/* Row 4: Short Bio */}

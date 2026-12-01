@@ -103,6 +103,13 @@ export default function ProjectPublishPage() {
             onChange={(url) => setFormData({ ...formData, imageUrl: url })}
             label="High-Res Image"
             hint="Upload or paste image URL (Landscape photo or 3D render)"
+            defaultAspectId="16:9"
+            aspectPresets={[
+              { id: '16:9', label: '16:9 Landscape', ratio: 16 / 9 },
+              { id: '4:3', label: '4:3 Classic', ratio: 4 / 3 },
+              { id: '3:2', label: '3:2 Wide', ratio: 3 / 2 },
+              { id: '1:1', label: '1:1 Square', ratio: 1 },
+            ]}
           />
 
           {/* Row 3: Description */}

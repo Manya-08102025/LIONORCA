@@ -127,6 +127,13 @@ export default function ArticlePublishPage() {
             onChange={(url) => setFormData({ ...formData, coverImage: url })}
             label="Cover Image"
             hint="Upload or paste image URL (Cover photo or video thumbnail)"
+            defaultAspectId="16:9"
+            aspectPresets={[
+              { id: '16:9', label: '16:9 Cover', ratio: 16 / 9 },
+              { id: '4:3', label: '4:3 Classic', ratio: 4 / 3 },
+              { id: '1:1', label: '1:1 Square', ratio: 1 },
+              { id: '4:5', label: '4:5 Portrait', ratio: 4 / 5 },
+            ]}
           />
 
           {/* Row 3: Simple Rich Text Area */}

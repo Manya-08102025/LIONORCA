@@ -1,19 +1,38 @@
-import { useState, useRef } from 'react'
-import { UploadCloud, Image as ImageIcon, Link, X, Check, Loader2 } from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
+import { UploadCloud, Link, X, Check, Loader2, Crop } from 'lucide-react'
 import { uploadImageToSupabase } from '../../services/supabase'
+import ImageCropModal from './ImageCropModal'
+
+const DEFAULT_ASPECT_PRESETS = [
+  { id: '16:9', label: '16:9 Landscape', ratio: 16 / 9 },
+  { id: '4:3', label: '4:3 Classic', ratio: 4 / 3 },
+  { id: '1:1', label: '1:1 Square', ratio: 1 },
+  { id: '4:5', label: '4:5 Portrait', ratio: 4 / 5 },
+]
 
 export default function ImageUploader({
   value,
   onChange,
   label = 'Upload Image',
   hint = 'High-resolution JPG, PNG or WebP',
+  aspectPresets = DEFAULT_ASPECT_PRESETS,
+  defaultAspectId = '16:9',
 }) {
   const [isDragging, setIsDragging] = useState(false)
   const [showUrlInput, setShowUrlInput] = useState(false)
   const [urlInput, setUrlInput] = useState('')
   const [isUploading, setIsUploading] = useState(false)
   const [statusMessage, setStatusMessage] = useState('')
+  const [cropSession, setCropSession] = useState(null)
   const fileInputRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (cropSession?.objectUrl) {
+        URL.revokeObjectURL(cropSession.objectUrl)
+      }
+    }
+  }, [cropSession])
 
   const handleDragOver = (e) => {
     e.preventDefault()
@@ -29,14 +48,46 @@ export default function ImageUploader({
     e.preventDefault()
     setIsDragging(false)
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      processFile(e.dataTransfer.files[0])
+      openCropperForFile(e.dataTransfer.files[0])
     }
   }
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
-      processFile(e.target.files[0])
+      openCropperForFile(e.target.files[0])
+      e.target.value = ''
     }
+  }
+
+  const openCropperForFile = (file) => {
+    if (!file.type.startsWith('image/')) {
+      alert('Please upload an image file (JPG, PNG, WebP)')
+      return
+    }
+    const objectUrl = URL.createObjectURL(file)
+    setCropSession({
+      src: objectUrl,
+      objectUrl,
+      fileName: file.name || 'image.jpg',
+      originalFile: file,
+    })
+  }
+
+  const openCropperForExisting = () => {
+    if (!value) return
+    setCropSession({
+      src: value,
+      objectUrl: null,
+      fileName: 'image.jpg',
+      originalFile: null,
+    })
+  }
+
+  const closeCropper = () => {
+    if (cropSession?.objectUrl) {
+      URL.revokeObjectURL(cropSession.objectUrl)
+    }
+    setCropSession(null)
   }
 
   const processFile = async (file) => {
@@ -108,7 +159,22 @@ export default function ImageUploader({
                 e.target.src = '/images/hero-arch-1.jpg'
               }}
             />
+            {isUploading && (
+              <div className="absolute inset-0 bg-black/45 backdrop-blur-xs flex flex-col items-center justify-center text-white z-10">
+                <Loader2 size={28} className="animate-spin mb-2" />
+                <span className="text-xs font-medium">{statusMessage || 'Saving cropped image...'}</span>
+              </div>
+            )}
             <div className="absolute top-3 right-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openCropperForExisting}
+                className="px-3 py-1.5 text-xs font-medium text-neutral-800 bg-white/95 hover:bg-white backdrop-blur-md rounded-lg shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+                title="Crop image"
+              >
+                <Crop size={13} />
+                <span>Crop</span>
+              </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -161,7 +227,7 @@ export default function ImageUploader({
                 <span className="text-amber-700 underline font-medium">browse device</span>
               </p>
               <p className="text-xs text-neutral-400">
-                Click anywhere in this box to pick a file
+                Click anywhere in this box to pick a file (crop &amp; frame supported)
               </p>
             </>
           )}
@@ -213,6 +279,30 @@ export default function ImageUploader({
         onChange={handleFileChange}
         className="hidden"
       />
+
+      {/* Reusable Image Crop Modal */}
+      {cropSession && (
+        <ImageCropModal
+          imageSrc={cropSession.src}
+          fileName={cropSession.fileName}
+          aspectPresets={aspectPresets}
+          defaultAspectId={defaultAspectId}
+          onCancel={closeCropper}
+          onUseOriginal={
+            cropSession.originalFile
+              ? () => {
+                  const original = cropSession.originalFile
+                  closeCropper()
+                  processFile(original)
+                }
+              : undefined
+          }
+          onCropComplete={(croppedFile) => {
+            closeCropper()
+            processFile(croppedFile)
+          }}
+        />
+      )}
     </div>
   )
 }
