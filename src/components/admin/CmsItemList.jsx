@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Trash2, Loader2, AlertCircle } from 'lucide-react'
+import { Trash2, Loader2, AlertCircle, Pencil } from 'lucide-react'
 
 export default function CmsItemList({
   title,
   emptyText = 'No published items yet.',
   items = [],
   getItemMeta,
+  onEdit,
   onDelete,
 }) {
   const [confirmId, setConfirmId] = useState(null)
@@ -100,14 +101,26 @@ export default function CmsItemList({
                       </button>
                     </div>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmId(meta.id)}
-                      className="px-3 py-1.5 rounded-xl text-xs font-medium text-neutral-500 hover:text-red-600 hover:bg-red-50 transition-colors flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Trash2 size={14} />
-                      <span>Delete</span>
-                    </button>
+                    <>
+                      {onEdit && (
+                        <button
+                          type="button"
+                          onClick={() => onEdit(item)}
+                          className="px-3 py-1.5 rounded-xl text-xs font-medium text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100 transition-colors flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Pencil size={13} />
+                          <span>Edit</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setConfirmId(meta.id)}
+                        className="px-3 py-1.5 rounded-xl text-xs font-medium text-neutral-500 hover:text-red-600 hover:bg-red-50 transition-colors flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Trash2 size={14} />
+                        <span>Delete</span>
+                      </button>
+                    </>
                   )}
                 </div>
               </div>

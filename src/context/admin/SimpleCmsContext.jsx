@@ -111,23 +111,46 @@ export function SimpleCmsProvider({ children }) {
   const publishArchitect = useCallback(
     async (formData) => {
       const id = formData.id || `arch-${Date.now().toString(36)}`
+      const cleanWorks = Array.isArray(formData.works)
+        ? formData.works
+            .filter((w) => w && (w.title?.trim() || w.image))
+            .map((w, idx) => ({
+              id: w.id || `${id}-work-${idx + 1}`,
+              title: (w.title || '').trim() || `Work ${idx + 1}`,
+              image: w.image || null,
+            }))
+        : []
+
       const payload = {
         id,
         name: formData.name,
         location: formData.location,
+        experience: formData.experience || '10+ Years Metro Experience',
         specialization: formData.specialization,
+        signature_project: formData.signatureProject || '',
         bio: formData.bio || '',
         image_url: formData.imageUrl,
+        works: cleanWorks,
         created_at: formData.createdAt || new Date().toISOString(),
       }
 
-      // Live Supabase Upsert
+      // Live Supabase Upsert (with core-column fallback if remote table lacks new columns)
       try {
         const client = getClient()
         if (client) {
           const { error } = await client.from('architects').upsert([payload])
           if (error) {
             console.warn('[CMS] Supabase architects upsert note:', error.message)
+            const corePayload = {
+              id: payload.id,
+              name: payload.name,
+              location: payload.location,
+              specialization: payload.specialization,
+              bio: payload.bio,
+              image_url: payload.image_url,
+              created_at: payload.created_at,
+            }
+            await client.from('architects').upsert([corePayload])
           }
         }
       } catch (err) {
@@ -140,7 +163,11 @@ export function SimpleCmsProvider({ children }) {
         architects: [payload, ...prev.architects.filter((a) => a.id !== id)],
       }))
 
-      notify(`✨ Architect "${formData.name}" published to website!`)
+      notify(
+        formData.id
+          ? `✨ Architect "${formData.name}" updated!`
+          : `✨ Architect "${formData.name}" published to website!`
+      )
       return payload
     },
     [notify]

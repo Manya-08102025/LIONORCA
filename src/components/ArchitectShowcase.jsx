@@ -432,9 +432,19 @@ export default function ArchitectShowcase({ onSelectArchitect, architects: propA
 
             {/* Profile Header */}
             <div className="flex items-start gap-5 mb-8">
-              <div className="w-20 h-24 rounded-2xl border border-ash flex flex-col items-center justify-center shrink-0 bg-greige">
-                <User size={28} className="text-champagne mb-1" />
-                <span className="text-[10px] font-sans text-charcoal-light">Studio Slot</span>
+              <div className="w-20 h-24 rounded-2xl border border-ash overflow-hidden flex flex-col items-center justify-center shrink-0 bg-greige">
+                {activeProfile.image ? (
+                  <img
+                    src={activeProfile.image}
+                    alt={activeProfile.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <>
+                    <User size={28} className="text-champagne mb-1" />
+                    <span className="text-[10px] font-sans text-charcoal-light">Studio Slot</span>
+                  </>
+                )}
               </div>
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold mb-1.5 text-champagne">
@@ -462,10 +472,27 @@ export default function ArchitectShowcase({ onSelectArchitect, architects: propA
                 {activeProfile.works.map((work) => (
                   <div
                     key={work.id}
-                    className="aspect-[4/3] rounded-xl border border-dashed flex flex-col items-center justify-center p-2 text-center bg-greige/60 border-ash"
+                    className="aspect-[4/3] rounded-xl border border-dashed flex flex-col items-center justify-center overflow-hidden relative bg-greige/60 border-ash"
                   >
-                    <ImagePlus size={18} className="text-champagne mb-1" />
-                    <span className="text-[10px] font-sans font-medium text-charcoal">{work.title}</span>
+                    {work.image ? (
+                      <>
+                        <img
+                          src={work.image}
+                          alt={work.title}
+                          className="w-full h-full object-cover"
+                        />
+                        {work.title && (
+                          <span className="absolute inset-x-0 bottom-0 bg-black/60 text-white text-[10px] font-sans font-medium px-2 py-1 truncate text-center">
+                            {work.title}
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <div className="p-2 text-center flex flex-col items-center justify-center">
+                        <ImagePlus size={18} className="text-champagne mb-1" />
+                        <span className="text-[10px] font-sans font-medium text-charcoal">{work.title}</span>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

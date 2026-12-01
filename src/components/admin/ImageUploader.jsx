@@ -15,6 +15,7 @@ export default function ImageUploader({
   onChange,
   label = 'Upload Image',
   hint = 'High-resolution JPG, PNG or WebP',
+  required = true,
   aspectPresets = DEFAULT_ASPECT_PRESETS,
   defaultAspectId = '16:9',
 }) {
@@ -139,7 +140,7 @@ export default function ImageUploader({
     <div className="space-y-2.5 font-sans">
       <div className="flex items-center justify-between">
         <label className="block text-sm font-medium text-neutral-800">
-          {label} <span className="text-amber-700">*</span>
+          {label} {required && <span className="text-amber-700">*</span>}
         </label>
         <span className="text-xs text-neutral-400 font-normal">
           {hint}
