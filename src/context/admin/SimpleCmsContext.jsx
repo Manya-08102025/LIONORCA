@@ -52,9 +52,11 @@ export function SimpleCmsProvider({ children }) {
 
   // ─── Fetch live data from Supabase on mount ───
   const fetchLiveCmsData = useCallback(async () => {
+    const client = getClient()
+    if (!client) return
+
     try {
       setIsLoading(true)
-      const client = getClient()
 
       // 1. Fetch Architects
       const { data: archs, error: archErr } = await client
@@ -122,9 +124,11 @@ export function SimpleCmsProvider({ children }) {
       // Live Supabase Upsert
       try {
         const client = getClient()
-        const { error } = await client.from('architects').upsert([payload])
-        if (error) {
-          console.warn('[CMS] Supabase architects upsert note:', error.message)
+        if (client) {
+          const { error } = await client.from('architects').upsert([payload])
+          if (error) {
+            console.warn('[CMS] Supabase architects upsert note:', error.message)
+          }
         }
       } catch (err) {
         console.warn('[CMS] Supabase connection note:', err)
@@ -147,7 +151,9 @@ export function SimpleCmsProvider({ children }) {
     async (id) => {
       try {
         const client = getClient()
-        await client.from('architects').delete().eq('id', id)
+        if (client) {
+          await client.from('architects').delete().eq('id', id)
+        }
       } catch (err) {
         console.warn('[CMS] Delete architect note:', err)
       }
@@ -178,9 +184,11 @@ export function SimpleCmsProvider({ children }) {
       // Live Supabase Upsert
       try {
         const client = getClient()
-        const { error } = await client.from('projects').upsert([payload])
-        if (error) {
-          console.warn('[CMS] Supabase projects upsert note:', error.message)
+        if (client) {
+          const { error } = await client.from('projects').upsert([payload])
+          if (error) {
+            console.warn('[CMS] Supabase projects upsert note:', error.message)
+          }
         }
       } catch (err) {
         console.warn('[CMS] Supabase connection note:', err)
@@ -203,7 +211,9 @@ export function SimpleCmsProvider({ children }) {
     async (id) => {
       try {
         const client = getClient()
-        await client.from('projects').delete().eq('id', id)
+        if (client) {
+          await client.from('projects').delete().eq('id', id)
+        }
       } catch (err) {
         console.warn('[CMS] Delete project note:', err)
       }
@@ -234,9 +244,11 @@ export function SimpleCmsProvider({ children }) {
       // Live Supabase Upsert (try media_insights, then articles)
       try {
         const client = getClient()
-        const { error: medErr } = await client.from('media_insights').upsert([payload])
-        if (medErr) {
-          await client.from('articles').upsert([payload])
+        if (client) {
+          const { error: medErr } = await client.from('media_insights').upsert([payload])
+          if (medErr) {
+            await client.from('articles').upsert([payload])
+          }
         }
       } catch (err) {
         console.warn('[CMS] Supabase article connection note:', err)
@@ -259,8 +271,10 @@ export function SimpleCmsProvider({ children }) {
     async (id) => {
       try {
         const client = getClient()
-        await client.from('media_insights').delete().eq('id', id)
-        await client.from('articles').delete().eq('id', id)
+        if (client) {
+          await client.from('media_insights').delete().eq('id', id)
+          await client.from('articles').delete().eq('id', id)
+        }
       } catch (err) {
         console.warn('[CMS] Delete article note:', err)
       }

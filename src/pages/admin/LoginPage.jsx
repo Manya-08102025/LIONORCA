@@ -1,10 +1,33 @@
-import { useState } from 'react'
-import { Mail, Lock, Eye, EyeOff, Loader2, ArrowRight, ShieldCheck, AlertCircle, Key, Check } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import {
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  Loader2,
+  ArrowRight,
+  ShieldCheck,
+  AlertCircle,
+  AlertTriangle,
+  Key,
+  Check,
+  RefreshCw,
+} from 'lucide-react'
 import { useAdminAuth } from '../../context/admin/AdminAuthContext'
-import { SUPABASE_PROJECT_ID, SUPABASE_REGION } from '../../services/supabase'
 
 export default function LoginPage() {
-  const { login, anonKey, updateAnonKey } = useAdminAuth()
+  const {
+    login,
+    supabaseUrl,
+    anonKey,
+    connectionStatus,
+    connectionMessage,
+    recheckConnection,
+    updateSupabaseConfig,
+    resetSupabaseConfig,
+    projectId,
+    region,
+  } = useAdminAuth()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -12,19 +35,30 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const [showKeyInput, setShowKeyInput] = useState(false)
+  const [showConfigPanel, setShowConfigPanel] = useState(false)
+  const [pastedUrl, setPastedUrl] = useState(supabaseUrl || '')
   const [pastedKey, setPastedKey] = useState(anonKey || '')
-  const [keySaved, setKeySaved] = useState(false)
+  const [configSaved, setConfigSaved] = useState(false)
 
-  const handleSaveKey = () => {
-    if (pastedKey.trim()) {
-      updateAnonKey(pastedKey.trim())
-      setKeySaved(true)
-      setTimeout(() => {
-        setKeySaved(false)
-        setShowKeyInput(false)
-      }, 1500)
-    }
+  useEffect(() => {
+    setPastedUrl(supabaseUrl || '')
+    setPastedKey(anonKey || '')
+  }, [supabaseUrl, anonKey])
+
+  const handleSaveConfig = () => {
+    updateSupabaseConfig(pastedUrl.trim(), pastedKey.trim())
+    setError('')
+    setConfigSaved(true)
+    setTimeout(() => {
+      setConfigSaved(false)
+      setShowConfigPanel(false)
+    }, 1200)
+  }
+
+  const handleClearConfig = () => {
+    resetSupabaseConfig()
+    setError('')
+    setShowConfigPanel(false)
   }
 
   const handleSubmit = async (e) => {
@@ -40,6 +74,13 @@ export default function LoginPage() {
       setLoading(false)
     }
   }
+
+  const isConnected = connectionStatus === 'connected'
+  const isChecking = connectionStatus === 'checking'
+  const isErrorState =
+    connectionStatus === 'unreachable' ||
+    connectionStatus === 'invalid_key' ||
+    connectionStatus === 'error'
 
   return (
     <div className="min-h-screen bg-[#FBFBFA] flex items-center justify-center px-4 py-12 font-sans antialiased text-neutral-800">
@@ -60,6 +101,32 @@ export default function LoginPage() {
               Founder Portal Sign In
             </p>
           </div>
+
+          {/* Backend Health Warning Banner (only shown when host is unreachable/invalid) */}
+          {isErrorState && (
+            <div className="mb-4 p-3 bg-amber-50 border border-amber-200/80 text-amber-800 text-xs rounded-xl flex items-start gap-2 text-left">
+              <AlertTriangle size={15} className="shrink-0 mt-0.5 text-amber-600" />
+              <div className="flex-1 space-y-1">
+                <p className="leading-relaxed">{connectionMessage}</p>
+                <div className="flex items-center gap-3 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowConfigPanel(true)}
+                    className="font-semibold underline hover:text-amber-950 cursor-pointer"
+                  >
+                    Update Config
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClearConfig}
+                    className="font-semibold underline hover:text-amber-950 cursor-pointer"
+                  >
+                    Use Local Mode
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4 text-left">
@@ -119,7 +186,7 @@ export default function LoginPage() {
 
             {/* Error Message */}
             {error && (
-              <div className="p-3 bg-red-50 text-red-700 text-xs rounded-xl flex items-start gap-2">
+              <div className="p-3 bg-red-50 text-red-700 text-xs rounded-xl flex items-start gap-2 text-left">
                 <AlertCircle size={15} className="shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
@@ -147,57 +214,99 @@ export default function LoginPage() {
             </div>
           </form>
 
-          {/* Optional: Supabase Anon Key Input / Connection */}
+          {/* Optional: Supabase Configuration Panel */}
           <div className="mt-5 pt-4 text-center">
-            {!showKeyInput ? (
+            {!showConfigPanel ? (
               <button
                 type="button"
-                onClick={() => setShowKeyInput(true)}
+                onClick={() => setShowConfigPanel(true)}
                 className="text-xs text-neutral-400 hover:text-neutral-800 transition-colors flex items-center justify-center gap-1.5 mx-auto cursor-pointer"
               >
                 <Key size={12} />
                 <span>
-                  {anonKey ? '✓ Supabase Anon Key Connected' : 'Optional: Paste Supabase Anon Key'}
+                  {isConnected
+                    ? '✓ Supabase Connected (Manage)'
+                    : 'Configure Supabase Connection'}
                 </span>
               </button>
             ) : (
-              <div className="space-y-2 text-left bg-neutral-50 p-3 rounded-2xl">
-                <label className="block text-[11px] font-medium text-neutral-600">
-                  Supabase Anon Key (JWT)
-                </label>
-                <div className="flex items-center gap-1.5">
+              <div className="space-y-2.5 text-left bg-neutral-50 p-3.5 rounded-2xl">
+                <div>
+                  <label className="block text-[11px] font-medium text-neutral-600 mb-1">
+                    Supabase Project URL
+                  </label>
+                  <input
+                    type="url"
+                    value={pastedUrl}
+                    onChange={(e) => setPastedUrl(e.target.value)}
+                    placeholder="https://your-project-ref.supabase.co"
+                    className="w-full px-3 py-1.5 bg-white rounded-lg text-xs text-neutral-900 border border-neutral-200 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-neutral-600 mb-1">
+                    Supabase Anon Key (JWT)
+                  </label>
                   <input
                     type="password"
                     value={pastedKey}
                     onChange={(e) => setPastedKey(e.target.value)}
                     placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
-                    className="flex-1 px-3 py-1.5 bg-white rounded-lg text-xs text-neutral-900 border border-neutral-200 focus:outline-none"
+                    className="w-full px-3 py-1.5 bg-white rounded-lg text-xs text-neutral-900 border border-neutral-200 focus:outline-none"
                   />
+                </div>
+                <div className="flex items-center gap-2 pt-1">
                   <button
                     type="button"
-                    onClick={handleSaveKey}
-                    className="px-3 py-1.5 bg-neutral-900 text-white rounded-lg text-xs font-medium hover:bg-neutral-800 cursor-pointer shrink-0"
+                    onClick={handleSaveConfig}
+                    className="flex-1 px-3 py-1.5 bg-neutral-900 text-white rounded-lg text-xs font-medium hover:bg-neutral-800 cursor-pointer flex items-center justify-center gap-1"
                   >
-                    {keySaved ? <Check size={14} className="text-emerald-400" /> : 'Save'}
+                    {configSaved ? <Check size={14} className="text-emerald-400" /> : 'Save & Test'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClearConfig}
+                    className="px-3 py-1.5 bg-white text-neutral-600 border border-neutral-200 rounded-lg text-xs font-medium hover:bg-neutral-100 cursor-pointer"
+                  >
+                    Reset
                   </button>
                 </div>
                 <p className="text-[10px] text-neutral-400">
-                  Find this in Supabase Dashboard &gt; Project Settings &gt; API &gt; anon public
+                  Find these in Supabase Dashboard &gt; Project Settings &gt; API.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Supabase Project Status Badge */}
+          {/* Honest Backend Status Badge */}
           <div className="mt-4 pt-3 flex items-center justify-center gap-1.5 text-[11px] text-neutral-400">
-            <ShieldCheck size={13} className="text-emerald-500" />
-            <span>Supabase: {SUPABASE_PROJECT_ID} ({SUPABASE_REGION})</span>
+            {isChecking ? (
+              <>
+                <RefreshCw size={12} className="animate-spin text-neutral-400" />
+                <span>Checking Supabase{projectId ? `: ${projectId}` : ''}...</span>
+              </>
+            ) : isConnected ? (
+              <>
+                <ShieldCheck size={13} className="text-emerald-500" />
+                <span>Supabase: {projectId} ({region})</span>
+              </>
+            ) : isErrorState ? (
+              <>
+                <AlertTriangle size={13} className="text-amber-500" />
+                <span>Supabase Unreachable{projectId ? ` (${projectId})` : ''}</span>
+              </>
+            ) : (
+              <>
+                <ShieldCheck size={13} className="text-neutral-400" />
+                <span>Local Fallback Mode (Supabase Not Configured)</span>
+              </>
+            )}
           </div>
         </div>
 
         {/* Subtle Footer */}
         <p className="mt-6 text-center text-xs text-neutral-400 font-normal">
-          Lionorca Architeriors &bull; Supabase Protected
+          Lionorca Architeriors &bull; Founder CMS Portal
         </p>
       </div>
     </div>

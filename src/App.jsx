@@ -84,11 +84,12 @@ export default function App() {
     }
     window.addEventListener('lionorca_cms_updated', handleCmsUpdate)
 
-    // Initial silent fetch from Supabase if not populated
+    // Initial silent fetch from Supabase if configured
     const fetchPublicCms = async () => {
       try {
         const { getClient } = await import('./services/supabase')
         const client = getClient()
+        if (!client) return
         const [{ data: archs }, { data: projs }] = await Promise.all([
           client.from('architects').select('*').order('created_at', { ascending: false }),
           client.from('projects').select('*').order('created_at', { ascending: false }),
